@@ -4,304 +4,529 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Willem Kraiem · Portfolio</title>
-<meta name="claude:search" content="Portfolio d'un ingénieur logiciel Java orienté données, au style chaleureux : fond crème, cartes pastel inclinées à ombre décalée, annotations manuscrites. On choisit le profil recherché (développeur Java ou data engineer), ce qui réordonne les projets. Chaque projet a un grand numéro, un encadré Sous le capot et une carte interactive : vraies captures d'écran à onglets, ou simulateur de réservations concurrentes avec benchmark.">
+<meta name="description" content="Willem Kraiem, ingénieur logiciel : back-end Java et data. Stage chez Sopra Steria, Flash Sale chez Aubay Solutec, et mes autres projets.">
+<meta property="og:title" content="Willem Kraiem · Portfolio">
+<meta property="og:description" content="Willem Kraiem, ingénieur logiciel : back-end Java et data. Stage chez Sopra Steria, Flash Sale chez Aubay Solutec, et mes autres projets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <style>
-/* VOICE clear and direct, an engineer showing measured work; friendly through clarity, not decoration
-   IDEA an engineering notebook on graph paper: code-comment annotations, numbered tiles, clean white panels
-   PICTURE dotted grid background, a bold headline with a blue highlight, six tiles with a colour band, then numbered project panels with real screenshots or the Flash Sale simulator
-   COLOUR cool off-white #f5f6fa with faint dot grid, ink #11162e, signal blue #2d5bff, one soft colour per project
-   TYPE Space Grotesk for titles, DM Sans for text, JetBrains Mono for annotations, chips and dates
-   LAYOUT laptop: headline across, tiles 3x2, numbered project sections; phone: one column, tiles 2 columns */
-:root{color-scheme:light;--bg:#f5f6fa;--ink:#11162e;--mute:#525a75;--paper:#fff;--blue:#2d5bff;--line:#dde1ec;--sh:0 1px 2px rgba(17,22,46,.06),0 12px 32px -14px rgba(17,22,46,.28)}
+:root{color-scheme:light;--bg:#3a0a20;--ink:#2a0616;--pink:#ffc9d6;--soft:#f3cdd7;--panel:#2f0719;--edge:rgba(255,201,214,.22);--lane:clamp(48px,6.5svh,62px);--zone:44%}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg) radial-gradient(circle,#d3d8e6 1px,transparent 1.2px) 0 0/22px 22px;color:var(--ink);font:16.5px/1.65 "DM Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk","Segoe UI",system-ui,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.06;margin:0;text-wrap:balance}
+html{scroll-behavior:smooth;scroll-padding-top:68px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--pink);font:17px/1.6 "Instrument Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo","Arial Black",system-ui,sans-serif;font-weight:800;font-stretch:108%;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
 p{margin:0 0 .9em}
 a{color:inherit}
 img{max-width:100%;display:block}
-.wrap{max-width:1140px;margin:0 auto;padding:0 max(4vw,16px)}
-.hand{font:600 13.5px/1.4 "JetBrains Mono",ui-monospace,monospace;color:var(--blue);letter-spacing:.01em}
-.hand::before{content:"// ";opacity:.55}
-mark{background:color-mix(in srgb,var(--blue) 14%,transparent);color:inherit;padding:0 3px;border-radius:4px;font-weight:600}
-.hero mark{background:none;color:var(--blue);padding:0}
-.proj mark{background:color-mix(in srgb,var(--c) 45%,transparent)}
-#prog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--blue);transform-origin:0 50%;transform:scaleX(0);z-index:30}
-nav{position:sticky;top:0;z-index:20;background:rgba(245,246,250,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap;min-height:62px}
-.me{display:flex;align-items:center;gap:10px;font:700 17px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto}
-.me i{width:22px;height:22px;border-radius:6px;background:var(--blue);display:grid;place-items:center;color:#fff;font:700 12px "JetBrains Mono",monospace;font-style:normal}
-nav a.l{font-weight:500;font-size:15px;text-decoration:none;padding:6px 0;color:var(--mute);border-bottom:2px solid transparent}
-nav a.l:hover,nav a.l.cur{color:var(--ink);border-color:var(--blue)}
-.hero{padding:clamp(40px,6vw,84px) 0 40px}
-.hero>.wrap>.hand{display:inline-block;margin-bottom:16px;font-size:14.5px}
-.hero h1{font-size:clamp(38px,5.6vw,68px);max-width:20ch}
-.hero .lead{font-size:clamp(17px,1.6vw,19px);max-width:62ch;margin:22px 0;color:#2b3150}
-.status{display:inline-flex;align-items:center;gap:8px;font:600 13px "JetBrains Mono",monospace;background:#e3f7ea;color:#14663a;border:1px solid #b5e6c6;border-radius:999px;padding:4px 12px;margin-left:14px;vertical-align:1px}
-.status i{flex:none;width:8px;height:8px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 0 #1f9d55;animation:ping 2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 7px transparent}}
+button{font:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(5vw,18px)}
+#prog{position:fixed;left:0;top:0;height:4px;width:100%;background:#ff7d55;transform-origin:0 50%;transform:scaleX(0);z-index:30}
+nav{position:sticky;top:0;z-index:20;background:var(--bg)}
+nav .wrap{display:flex;align-items:center;gap:30px;min-height:68px}
+.me{font:800 18px "Archivo",sans-serif;letter-spacing:-.01em;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav a.l{font-weight:500;font-size:16px;text-decoration:none;padding:10px 0;box-shadow:inset 0 0 0 currentColor;transition:box-shadow .2s}
+nav a.l:hover,nav a.l.cur{box-shadow:inset 0 -2px 0 currentColor}
+.btn{font-weight:600;font-size:16px;min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--pink);background:transparent;color:var(--pink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;transition:background .15s,color .15s}
+.btn:hover{background:rgba(255,201,214,.14)}
+.btn[aria-pressed=true],.links .btn:first-child{background:var(--pink);color:var(--ink)}
+
+.intro{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(32px,6vw,96px);align-items:end;padding-top:clamp(44px,7.5svh,96px);padding-bottom:clamp(48px,7svh,100px)}
+.hero h1{font-size:clamp(36px,4.7vw,68px);color:#fff}
+.hero .lead{margin:0 0 26px}
+.who{display:flex;flex-wrap:wrap;gap:10px}
+.who span{width:100%;font-size:15px}
+.flow{position:relative}
+.flow svg{cursor:pointer;touch-action:manipulation;position:absolute;inset:0;width:100%;height:100%;display:block}
+.flow path{fill:none}
+.flow .req{stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-dasharray:.1 26}
+.lanes{position:relative;margin-left:var(--zone)}
+.lane{display:flex;align-items:center;gap:20px;height:var(--lane);padding-right:max(5vw,18px);color:var(--ink);text-decoration:none}
+.lane b{font:800 clamp(19px,1.9vw,27px)/1.1 "Archivo",sans-serif;font-stretch:108%;letter-spacing:-.02em;white-space:nowrap;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em;text-decoration-color:rgba(42,6,22,.35);transition:translate .25s,text-decoration-color .2s}
+.lane span{margin-left:auto;font-size:15.5px;line-height:1.3;text-align:right}
+.lane svg{position:static;flex:none;width:24px;height:24px;transition:translate .25s}
+.lane:hover b{translate:10px 0;text-decoration-color:var(--ink)}
+.lane:hover svg{translate:0 5px}
+.lane:focus-visible{outline-offset:-5px}
+
+section{padding:clamp(72px,10vw,140px) 0}
+.sh h2{font-size:clamp(40px,5.4vw,72px)}
+#parcours{background:var(--pink);color:var(--ink)}
+.tl{list-style:none;margin:clamp(36px,5vw,64px) 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);gap:8px clamp(20px,3vw,48px);padding:26px 0;border-top:1.5px solid var(--ink)}
+.tl time{font:800 clamp(20px,2vw,27px)/1.15 "Archivo",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.tl h3{font-size:21px;line-height:1.2;letter-spacing:-.015em}
+.tl u{text-decoration:none;font-weight:600}
+.tl p{margin:0}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(20px,3vw,48px);border-top:1.5px solid var(--ink);padding-top:30px;margin-top:40px}
+.tool h3{font-size:19px}
+.tool p{margin:8px 0 0;font-size:16px}
+
+#projets{padding-bottom:clamp(56px,7vw,96px)}
+#projets .sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(32px,6vw,96px);align-items:end;padding-bottom:clamp(56px,7vw,100px)}
+#focus{margin:0}
+.proj{background:var(--c);color:var(--ink);padding:clamp(64px,8vw,116px) 0}
+.ph h2{font-size:clamp(36px,6.4vw,92px);letter-spacing:-.035em}
+.ph h2 a{text-decoration:none;display:inline-flex;align-items:center;gap:.22em}
+.ph h2 a:hover{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em}
+.ph h2 svg{flex:none;width:.62em;height:.62em;transition:translate .25s}
+.ph h2 a:hover svg{translate:.07em -.07em}
+.ph p{font-size:clamp(19px,1.8vw,24px);line-height:1.35;margin:14px 0 0}
+.pbody{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:28px clamp(32px,6vw,96px);margin:clamp(32px,4vw,56px) 0 clamp(36px,4vw,56px)}
+.ptext{font-size:18px;max-width:66ch}
+.ptext mark{background:none;color:inherit;font-weight:700}
+.repo{font-weight:700;text-underline-offset:.2em;text-decoration-thickness:2px}
+.hood{border-top:1.5px solid var(--ink);padding-top:16px}
+.hood h3{font-size:19px;margin-bottom:12px}
+.hood p{font-size:16px;margin:0 0 16px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{font:500 12.5px "JetBrains Mono",ui-monospace,monospace;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:3px 9px;white-space:nowrap;color:#2b3150}
-.who{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:32px 0 8px}
-.who .hand{margin-right:6px}
-.btn{font:600 15px "DM Sans",sans-serif;min-height:46px;padding:0 20px;border-radius:10px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:background .15s,color .15s,transform .15s}
-.btn:hover{background:#eaeefb}
-.btn:active{transform:scale(.97)}
-.btn[aria-pressed=true]{background:var(--ink);color:#fff}
-.btn:focus-visible,.pill:focus-visible,.card:focus-visible,.repo:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:3px}
-#focus{max-width:62ch;color:var(--mute);min-height:3.3em;margin:10px 0 0}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
-.card{position:relative;display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 20px 20px;box-shadow:var(--sh);overflow:hidden;transition:transform .25s,box-shadow .25s,opacity .3s,filter .3s;min-height:150px}
-.card::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--c)}
-.card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(17,22,46,.06),0 22px 40px -16px rgba(17,22,46,.35)}
-.card .num{font:600 13px "JetBrains Mono",monospace;color:var(--mute)}
-.card b{font:700 20px/1.15 "Space Grotesk",sans-serif;letter-spacing:-.02em}
-.card span:last-child{font-size:15px;color:var(--mute)}
-.card.dim{opacity:.5;filter:grayscale(.6)}
-section{padding:clamp(56px,8vw,110px) 0 0}
-.sh{margin-bottom:34px}
-.sh h2{font-size:clamp(36px,4.8vw,54px);margin-top:4px}
-.tl{list-style:none;margin:0;padding:0 0 0 30px;position:relative}
-.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
-.tl li{position:relative;padding:0 0 28px}
-.tl li::before{content:"";position:absolute;left:-30px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--c);border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--ink)}
-.tl li:last-child::before{background:var(--blue)}
-.tl time{font:600 13px "JetBrains Mono",monospace;color:var(--blue)}
-.tl h3{font-size:21px;letter-spacing:-.02em;margin:2px 0}
-.tl .org{font-weight:600;margin-bottom:6px}
-.tl u{text-decoration:none}
-.tl p{color:var(--mute);max-width:80ch;margin:0}
-.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
-.tool{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.tool p{margin:6px 0 0;font-size:15px}
-.proj{padding-top:clamp(64px,9vw,120px)}
-.ph{display:flex;align-items:center;gap:18px;margin-bottom:24px}
-.bignum{flex:none;display:grid;place-items:center;width:clamp(64px,7vw,84px);aspect-ratio:1;border-radius:18px;background:var(--c);font:700 clamp(26px,3vw,34px)/1 "JetBrains Mono",monospace;color:var(--ink);box-shadow:inset 0 -4px 0 rgba(17,22,46,.12)}
-.ph h2{font-size:clamp(30px,4.2vw,48px)}
-.ph .sub{display:block;margin-top:6px}
-.pbody{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);align-items:start;margin-bottom:28px}
-.ptext{font-size:17px}
-.repo{display:inline-flex;font-weight:600;text-decoration:none;color:var(--blue);border-bottom:1.5px solid color-mix(in srgb,var(--blue) 40%,transparent)}
-.repo:hover{border-color:var(--blue)}
-.hood{border-radius:16px;padding:16px 20px 20px;background:color-mix(in srgb,var(--c) 22%,var(--paper));border:1px solid color-mix(in srgb,var(--c) 60%,var(--line))}
-.hood .hand{color:var(--ink)}
-.hood p{font-size:15px;margin:6px 0 12px}
-.big{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:clamp(16px,2.4vw,26px)}
-.bighead{display:flex;justify-content:space-between;align-items:center;gap:12px 18px;flex-wrap:wrap;margin-bottom:16px}
-.pills{display:flex;flex-wrap:wrap;gap:6px;background:#eef0f6;padding:4px;border-radius:12px}
-.pill{font:600 14px "DM Sans",sans-serif;min-height:38px;padding:0 14px;border-radius:9px;border:0;background:transparent;color:var(--mute);cursor:pointer;transition:background .2s,color .2s}
-.pill:hover{color:var(--ink);background:rgba(255,255,255,.7)}
-.pill[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(17,22,46,.18)}
-.stage{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
-.slide{all:unset;position:absolute;inset:0;cursor:zoom-in;opacity:0;transform:scale(1.02);transition:opacity .45s ease,transform .6s ease;pointer-events:none}
-.slide.on{opacity:1;transform:none;pointer-events:auto}
+.chip{font-weight:500;font-size:14.5px;border:1.5px solid var(--ink);border-radius:999px;padding:3px 12px;white-space:nowrap}
+.big{background:var(--panel);color:var(--pink);border-radius:18px;padding:clamp(14px,2.2vw,30px)}
+.bighead{display:flex;justify-content:space-between;align-items:center;gap:12px 18px;flex-wrap:wrap;margin-bottom:18px}
+.hand{font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-weight:600;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--edge);background:transparent;color:var(--pink);cursor:pointer;transition:background .2s,color .2s}
+.pill:hover{background:rgba(255,201,214,.12)}
+.pill[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--ink)}
+.stage{position:relative;border-radius:8px;overflow:hidden;background:#fff}
+.slide{all:unset;position:absolute;inset:0;cursor:zoom-in;opacity:0;transition:opacity .45s ease;pointer-events:none;visibility:hidden}
+.slide.on{opacity:1;pointer-events:auto;visibility:visible}
+.slide:focus-visible{outline:4px solid var(--ink);outline-offset:-6px}
 .slide img{width:100%;height:100%;object-fit:contain}
-.foot{font-size:14px;color:var(--mute);margin:12px 0 0}
-.sim{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:22px;align-items:start}
-.seats{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:2px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fafbfd;position:relative}
-.seats i{aspect-ratio:1;border-radius:2px;background:#eceef4}
-.seats i.stock{background:#dfe3ee}
-.seats i.ok{background:#22a565}
-.seats i.bad{background:#e5484d}
-.seats i.no{background:#b8bdd0}
-.seats::after{content:"stock : 500 places | au-delà : hors stock";position:absolute;right:12px;bottom:-24px;font:500 12px "JetBrains Mono",monospace;color:var(--mute)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin-top:32px}
-.lg{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.lg.ok{background:#22a565}.lg.bad{background:#e5484d}.lg.no{background:#b8bdd0}
-.readout{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ro{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fafbfd}
-.ro small{display:block;font-size:12.5px;color:var(--mute);line-height:1.3}
-.ro strong{font:700 28px/1.15 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-#r-over.bad{color:#e5484d}
-.note{grid-column:1/-1;font-size:15px;margin:0;min-height:4.5em}
-.bench{margin-top:26px;display:grid;gap:6px}
-.brow{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 4.4em;gap:12px;align-items:center;font-size:14px;padding:5px 8px;border-radius:8px;cursor:pointer;transition:background .25s}
-.brow:hover{background:#f2f4f9}
-.brow.sel{background:color-mix(in srgb,var(--c) 28%,white)}
-.brow .t{height:10px;border-radius:99px;background:#eceef4;overflow:hidden}
-.brow .t i{display:block;height:100%;width:0;border-radius:99px;background:var(--ink);transition:width 1s cubic-bezier(.2,.8,.2,1)}
-.brow.best .t i{background:#22a565}
-.brow b{text-align:right;font:600 13px "JetBrains Mono",monospace;white-space:nowrap}
-.brow.bad b{color:#e5484d}
-.sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;margin:0;padding:0}
-.site{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:14px;box-shadow:var(--sh);overflow:hidden}
-.site img{width:100%;height:auto;border-bottom:1px solid var(--line)}
-.site div{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:18px 20px 20px;flex:1}
-.site h3{font-size:21px;letter-spacing:-.02em}
-.site p{font-size:15px;color:var(--mute);margin:0 0 auto}
-.site .go{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:15px}
-.also{margin-top:70px;font-size:16px}
-.also a{font-weight:600;color:var(--blue)}
-.contact{padding-bottom:40px}
-.contact .box{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(28px,5vw,56px)}
-.contact h2{font-size:clamp(40px,6vw,72px);margin-top:6px}
-.contact .hand{color:#9db4ff}
-.contact .lead{color:#d6dbf0}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 22px}
-.links .btn{font:500 14.5px "JetBrains Mono",monospace;background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
-.links .btn:hover{background:rgba(255,255,255,.1)}
-.links .btn:first-child{background:#fff;color:var(--ink);border-color:#fff}
-.langs{color:#aab2d3;margin:0}
-footer{padding:26px 0 46px;font-size:14px;color:var(--mute)}
+.foot{font-size:15px;color:var(--soft);margin:14px 0 0}
+.stagesec{background:var(--c);color:var(--ink);padding:clamp(64px,8vw,116px) 0}
+.stagesec .ph h2{font-size:clamp(36px,5.6vw,80px)}
+.sopra-h{display:flex;justify-content:space-between;align-items:center;gap:28px 48px;flex-wrap:wrap}
+.sopra-h>div{flex:1 1 540px}
+.sopra-h p{text-wrap:balance}
+.logo{flex:none;width:clamp(210px,21vw,300px);height:auto;background:#fff;border-radius:14px;padding:20px 24px}
+.scene{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);gap:0 clamp(28px,4vw,56px);align-items:stretch}
+.street{display:flex;flex-direction:column;justify-content:flex-end;border-bottom:12px solid var(--ink)}
+.hint{font-weight:600;margin:0 0 auto;padding-bottom:28px}
+.blds{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(12px,1.6vw,24px);align-items:end}
+.fac{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,14px);padding:16px clamp(10px,1.2vw,18px) 0}
+.fac h3{grid-column:1/-1;font-size:clamp(24px,2.5vw,36px);padding-bottom:2px}
+.ikos .fac{background:#fff}
+.ulis .fac{background:#8a1f4c;color:#fff}
+.ikos .roof{height:clamp(52px,7vw,104px);background:#e4472f;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.ulis .roof{display:flex;gap:14px;align-items:flex-end;padding:0 20px;border-bottom:12px solid var(--ink)}
+.ulis .roof i{width:24px;height:34px;background:var(--ink)}
+.ulis .roof i+i{height:20px;width:44px;margin-left:auto}
+.win{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:clamp(96px,9.8vw,146px);padding:8px 2px;border:0;border-bottom:7px solid #cf6f8f;background:var(--ink);color:var(--pink);cursor:pointer;transition:background .25s,color .25s,translate .25s}
+.ikos .win{border-bottom-color:#e4472f}
+.win svg{width:clamp(28px,2.7vw,38px);height:auto;transition:scale .25s}
+.win span{font-weight:600;font-size:clamp(12px,1vw,14.5px);line-height:1.2}
+.win:hover{background:#5d1b39;color:#fff}
+.win:hover svg{scale:1.15}
+.win[aria-pressed=true]{background:#ffc845;color:var(--ink)}
+.win:focus-visible{outline-color:#fff;outline-offset:-6px}
+.js .rv:not(.in) .win{background:var(--ink);color:transparent}
+.js .rv.in .win{animation:lamp .9s calc(.5s + var(--n)*130ms) backwards}
+@keyframes lamp{0%{background:var(--ink);color:transparent}25%,70%{background:#ffc845;color:var(--ink)}}
+.door{align-self:end;justify-self:center;width:52%;height:78%;background:#ffc845;border-radius:999px 999px 0 0;position:relative}
+.door::after{content:"";position:absolute;right:16%;top:58%;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.ulis .door{background:#ff8db4}
+.pane{display:flex;flex-direction:column}
+.strip{margin-bottom:20px}
+.bars{position:relative;height:12px;border-radius:4px;background:rgba(255,201,214,.12)}
+.bars i{position:absolute;top:0;bottom:0;min-width:7px;background:#85506a;border-radius:3px;border-right:2px solid var(--panel);transition:background .3s}
+.bars i.on{background:#ffc845}
+.mo{display:grid;grid-template-columns:repeat(6,1fr);font-size:14px;margin-top:6px}
+.miss{display:grid;flex:1}
+.mis{grid-area:1/1}
+.mis[hidden]{display:block!important;visibility:hidden}
+.mis h3{font-size:clamp(22px,2vw,28px);color:#fff;margin-top:22px}
+.mis .when{font-weight:600;margin:6px 0 12px;color:#ffc845}
+.mis p{font-size:16.500px;line-height:1.55}
+.mis p:last-child{margin:0}
+.vz{background:#fff;color:var(--ink);border-radius:10px;height:262px;padding:20px;display:grid;align-items:center;overflow:hidden}
+.vz svg{width:30px;height:30px;display:block}
+.vz .pill{border-color:var(--ink);color:var(--ink);background:none;min-height:44px;font-size:15px}
+.vz .pill:hover{background:#ffe1ea}
+.vz .pill[aria-pressed=true]{background:var(--ink);color:#fff}
+.vz small{display:block;font-size:14px;line-height:1.3}
+.pgo{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin-top:20px;font-size:14px;color:var(--soft)}
+.pgo .pill{background:var(--c);border-color:var(--c);color:var(--ink)}
+.pgo .pill:hover{background:#ffb0cb}
+.api{display:grid;gap:14px;align-content:center}
+.apib{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600}
+.apib span{width:100%}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.steps li{font-size:13.5px;line-height:1.2;font-weight:600;border-top:7px solid #ecd3db;padding-top:6px;transition:border-color .25s}
+.steps li.ok{border-color:#2f9e6e}
+.steps li.ko{border-color:#e4472f;color:#b3271a}
+#api-out{margin:0;background:var(--ink);color:#fff;border-radius:7px;padding:10px 14px;font:500 14px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;min-height:63px}
+.nd{text-align:center;position:relative}
+.nd span{display:grid;place-items:center;width:66px;height:66px;margin:0 auto 10px;border-radius:50%;background:#ff8db4;position:relative;z-index:1}
+.nd b{display:block;line-height:1.2}
+.chain{display:grid;grid-template-columns:repeat(4,1fr)}
+.chain .nd+.nd::before{content:"";position:absolute;top:31px;right:calc(50% + 33px);width:calc(100% - 66px);height:4px;background:var(--ink)}
+.chain .nd:last-child span{background:#ffc845}
+.js .mis:not([hidden]) .chain .nd{animation:up .5s calc(.15s + var(--n)*.28s) cubic-bezier(.2,.8,.2,1) both}
+.xch{display:grid;grid-template-columns:100px minmax(0,1fr) 100px;align-items:center}
+.xch span{width:84px;height:84px}
+.xch .nd:last-child span{background:#ffc845}
+.rail{position:relative;height:96px;margin-bottom:30px}
+.rail::before,.rail::after{content:"";position:absolute;left:0;right:0;height:3px;background:#ecd3db}
+.rail::before{top:26px}.rail::after{bottom:24px}
+.rail i{position:absolute;left:10%;top:8px;background:#fff;padding:2px}
+.rail i+i{left:auto;right:10%;top:auto;bottom:8px}
+.js .rail i{animation:go 2.6s linear infinite}
+.js .rail i+i{animation:back 2.6s linear infinite}
+@keyframes go{from{left:0;opacity:0}12%,85%{opacity:1}to{left:calc(100% - 34px);opacity:0}}
+@keyframes back{from{right:0;opacity:0}12%,85%{opacity:1}to{right:calc(100% - 34px);opacity:0}}
+.todo{max-width:430px;width:100%;margin:0 auto;align-self:start}
+.todoh{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.todoh b{font-size:19px}
+.todo ul{list-style:none;margin:0;padding:0}
+.todo li{display:flex;justify-content:space-between;align-items:center;height:39px;border-bottom:1px solid #ecd3db;font-size:16px}
+.todo em{font-style:normal;font-weight:600;font-size:14px;background:#ffc845;border-radius:99px;padding:1px 10px}
+.todo .x{opacity:0;transform:translateX(30px);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.todo.on .x{opacity:1;transform:none}
+.todo.on .x:last-child{transition-delay:.1s}
+.dat{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.xml{grid-column:1/-1;background:var(--ink);color:#fff;border-radius:8px;padding:12px 16px}
+.xml code{font:500 18px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.xml mark{background:#ffc845;color:var(--ink);border-radius:4px;padding:1px 6px;margin:0 2px}
+.av,.ap{border-radius:8px;padding:12px 16px;background:#f6e3e9}
+.ap{background:#ffc845}
+.dat b{font:800 28px/1.2 "Archivo",sans-serif;display:block}
+.av b{text-decoration:line-through;text-decoration-thickness:3px}
+.dat span{font-size:15px}
+.js .mis:not([hidden]) .ap{animation:up .6s .45s cubic-bezier(.2,.8,.2,1) both}
+.tab{border-collapse:collapse;width:100%;max-width:460px;margin:auto;font-size:17px}
+.tab th,.tab td{text-align:right;padding:11px 16px;border-bottom:1.5px solid #ecd3db}
+.tab th{border-bottom:2px solid var(--ink)}
+.tab th:first-child,.tab td:first-child{text-align:left}
+.tab .new{background:#ffc845;font-weight:700}
+.js .mis:not([hidden]) .tab .new{animation:col .7s .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes col{from{opacity:0;transform:translateX(40px)}}
+.chk{list-style:none;margin:0 auto;padding:0;font-size:19px;font-weight:600;display:grid;gap:12px}
+.chk li{display:flex;align-items:center;gap:14px}
+.chk li::before{content:"✓";display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#2f9e6e;color:#fff;font-weight:800}
+.js .mis:not([hidden]) .chk li::before{animation:pop .4s calc(.3s + var(--n)*.35s) ease-out both}
+
+.fs h3{font-size:clamp(22px,2.3vw,32px);color:#fff}
+.fs .bighead{margin-bottom:26px}
+.go{background:var(--c);border-color:var(--c);color:var(--ink)}
+.go:hover{background:#ffa283}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(24px,4vw,56px)}
+.duel h4{font:700 18px/1.3 "Instrument Sans",sans-serif;margin:0 0 12px}
+.seats{display:grid;grid-template-columns:repeat(50,minmax(0,1fr));gap:2px}
+.seats i{aspect-ratio:1;border-radius:2px;background:#5a2c41}
+.seats i.ok{background:#9fdcbc}
+.seats i.bad{background:#ff4b3e}
+.seats i.no{background:#94707f}
+.res{margin:16px 0 0;font-size:17px;line-height:1.45}
+.res strong{display:block;font:800 clamp(38px,4.4vw,60px)/1.05 "Archivo",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#fff}
+.res em{font-style:normal;font-weight:600;color:#ff9a91}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin-top:22px}
+.lg{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.lg.ok{background:#9fdcbc}.lg.bad{background:#ff4b3e}.lg.no{background:#94707f}
+.rank{margin-top:clamp(48px,6vw,84px)}
+.rankh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px clamp(32px,5vw,72px);align-items:end}
+.rankh h3,.etxt h3{font-size:clamp(26px,3vw,42px)}
+.rankh p{margin:0}
+.rank ol{list-style:none;margin:30px 0 0;padding:0}
+.rank li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 5.2em;gap:8px 28px;align-items:center;padding:16px 0;border-top:1.5px solid var(--ink)}
+.rank li b{display:block;font-size:19px}
+.rank li span{font-size:16px;line-height:1.4;display:block}
+.rank .t{height:26px}
+.rank .t i{display:block;height:100%;width:var(--w);min-width:7px;border-radius:5px;background:var(--ink)}
+.js .rank .t.rv{opacity:1;transform:none}
+.js .rank .t.rv i{width:0}
+.js .rank .t.rv.in i{width:var(--w);transition:width 1.1s cubic-bezier(.2,.8,.2,1) calc(var(--d,0)*120ms)}
+.rank li strong{font:800 24px/1 "Archivo",sans-serif;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.how{border-top:1.5px solid var(--ink);margin:0;padding-top:16px;font-size:16px}
+.etat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,5vw,72px);align-items:start;margin-top:clamp(64px,8vw,120px);scroll-margin-top:90px}
+.etxt p{font-size:18px;max-width:60ch}
+.etxt h3{margin-bottom:22px}
+.mut pre{margin:0 0 18px;font:500 clamp(14px,1.35vw,18px)/1.7 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;color:#fff}
+.mut code{font-family:ui-monospace,Menlo,Consolas,monospace}
+#m-op{display:inline-block;padding:0 5px;border-radius:5px;transition:background .25s,color .25s}
+.mut.bug #m-op{background:#ff4b3e;color:#fff}
+.tests{display:grid;gap:10px;margin-top:20px}
+.test{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;border-radius:10px;padding:14px 16px;background:rgba(255,201,214,.1);align-items:center}
+.test code{font-size:15px;color:#fff;overflow-wrap:anywhere}
+.test span{font-size:15px;grid-row:2}
+.test strong{grid-row:1/3;grid-column:2;border-radius:999px;padding:6px 14px;font-size:15px;background:#9fdcbc;color:var(--ink);white-space:nowrap}
+.test.ko strong{background:#ff4b3e;color:#fff}
+.mut .foot{min-height:3.2em;font-size:16px}
+
+[hidden]{display:none!important}
+.cw{display:grid;grid-template-columns:140px minmax(0,1fr);border-radius:8px;overflow:hidden;background:#eee;color:#222;font:600 14px/1.4 Verdana,"DejaVu Sans",sans-serif}
+.cw button{font:inherit;cursor:pointer}
+.cw-top{grid-column:1/-1;background:#d0103a;color:#fff;font-size:19px;font-weight:700;padding:10px 16px}
+.cw-side{background:#2d4059;padding:14px 10px;display:flex;flex-direction:column;gap:8px}
+.cw-side span{background:#456078;border:1px solid #6f889d;color:#fff;font-size:12px;padding:7px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cw-main{display:flex;flex-direction:column;min-height:540px}
+.cw-form{display:flex;justify-content:center;align-items:stretch;gap:6px;padding:12px 12px 0}
+.cw-form label{background:#b9cde2;border:1px solid #6f889d;padding:0 10px;display:flex;align-items:center;font-size:13px}
+.cw-form input{font:500 16px/1 Verdana,sans-serif;border:1px solid #6f889d;background:#fff;color:#222;padding:0 10px;height:44px;width:230px;flex:0 1 230px;border-radius:0}
+.cw-form button,.cw-foot button,.cw-pages button{border:1px solid #6f889d;background:linear-gradient(#fff,#c3d7ee);color:#222;padding:0 14px;min-height:44px}
+.cw button:hover:not(:disabled){filter:brightness(.95)}
+.cw button:disabled{opacity:.45;cursor:default}
+.cw-try{margin:6px 12px 0;text-align:center;font-weight:500;font-size:13px}
+.cw-try button{border:0;background:none;color:#14488a;text-decoration:underline;text-underline-offset:3px;padding:8px 6px;min-height:36px}
+.cw-view{flex:1;padding:10px 12px;display:flex;flex-direction:column}
+.cw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cw-tile{background:#eee;border:1px solid #222;padding:0;text-align:left;color:#222;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
+.cw-tile>span{display:block;padding:7px 9px 9px;font-size:12.5px!important;line-height:1.45;font-weight:600}
+.cw-tile>span b{display:block;font-size:14px}
+.cw-pic{display:grid;place-items:center;height:104px;background:var(--a);overflow:hidden}
+.cw-pic i{font:800 34px/1 "Archivo",sans-serif;display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:var(--b);color:var(--t);transition:scale .3s cubic-bezier(.2,.8,.2,1)}
+.cw-tile:hover .cw-pic i{scale:1.18}
+.cw-pages{display:flex;justify-content:center;gap:8px;margin-top:auto;padding-top:10px}
+.cw-msg{margin:auto;text-align:center;max-width:36ch}
+.cw-card{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px;padding:8px}
+.cw-card h5{margin:0 0 14px;background:#2d4059;color:#fff;font:700 13px/1.3 Verdana,sans-serif;padding:8px;text-align:center}
+.cw-card .cw-pic{height:230px;border:2px solid #222}
+.cw-card .cw-pic i{width:130px;height:130px;font-size:56px}
+.cw-card .nm{font-size:20px;font-weight:700;text-align:center;margin:12px 0 0}
+.cw-card dl{margin:0;display:grid;gap:14px;align-content:start}
+.cw-card dt{font-size:12.5px;color:#4a4a4a}
+.cw-card dd{margin:1px 0 0;font-size:15px}
+.cw-foot{border-top:1px solid #6f889d;display:flex;align-items:center;font-size:13px}
+.cw-foot button{min-width:48px}
+.cw-foot span{flex:1;text-align:center;padding-right:48px}
+.cw :focus-visible{outline:3px solid #14488a;outline-offset:1px}
+@media(min-width:1000px){[data-side]>.wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:0 clamp(32px,5vw,72px);align-items:start}[data-side] .ph{grid-column:1/-1;margin-bottom:clamp(32px,4vw,56px)}[data-side] .pbody{grid-template-columns:minmax(0,1fr);margin:0}}
+.team{padding-top:clamp(56px,7vw,100px);padding-bottom:clamp(32px,4vw,56px)}
+.team h2{font-size:clamp(28px,3.4vw,46px);max-width:20ch}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.mini{background:var(--c);color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;padding:clamp(22px,2.6vw,40px) clamp(18px,2.6vw,40px) clamp(32px,3.4vw,52px)}
+.thumb{border:0;padding:0;background:#fff;border-radius:8px;overflow:hidden;cursor:zoom-in;width:100%;aspect-ratio:16/10}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.mini h3{font-size:clamp(25px,2.2vw,32px);margin:26px 0 14px}
+.mini .chips{margin:8px 0 22px}
+.mini .repo{margin-top:auto}
+.also{padding-top:clamp(56px,7vw,96px);margin:0;font-size:18px}
+.also a{font-weight:700;text-underline-offset:.2em}
+.contact{padding-bottom:64px}
+.contact h2{font-size:clamp(44px,8vw,120px);color:#fff}
+.contact .kind{font-size:clamp(18px,1.7vw,22px);font-weight:600;margin:0 0 10px}
+.contact .lead{font-size:clamp(18px,1.7vw,22px);max-width:56ch;margin:26px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 40px}
+.langs{max-width:72ch;margin:0}
+footer{padding:0 0 40px;font-size:15px}
 dialog{border:0;padding:0;background:transparent;max-width:min(1400px,94vw);max-height:92vh}
-dialog::backdrop{background:rgba(17,22,46,.85)}
-dialog img{max-height:84vh;width:auto;border-radius:12px}
-dialog p{color:#fff;font-size:15px;margin:10px 0 0}
-dialog .x{position:fixed;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
-.proj.flash .bignum{animation:pop .8s ease}
-@keyframes pop{30%{transform:scale(1.15) rotate(-6deg)}60%{transform:scale(.97)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.status i{animation:none}.rv{opacity:1;transform:none;transition:none}.card,.slide,.brow .t i,.btn,.pill{transition:none}.proj.flash .bignum{animation:none}}
-@media(max-width:900px){.pbody,.sim{grid-template-columns:minmax(0,1fr)}.sites{grid-template-columns:minmax(0,1fr);max-width:560px}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){nav .wrap{gap:4px 14px;min-height:56px}.me{font-size:16px}nav a.l{font-size:14px}.status{margin:0 0 12px;display:flex;width:fit-content;max-width:100%;white-space:normal;line-height:1.35}.cards{gap:12px}.card{padding:18px 14px 14px;min-height:130px}.card b{font-size:17px}.card span:last-child{font-size:13.5px}.tools{grid-template-columns:minmax(0,1fr)}.big{border-radius:16px}.seats{grid-template-columns:repeat(25,minmax(0,1fr));padding:8px}.brow{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4em}.readout .ro strong{font-size:23px}.contact .box{border-radius:18px}}
+dialog::backdrop{background:rgba(42,6,22,.93)}
+dialog img{max-height:84vh;width:auto;border-radius:8px}
+dialog p{color:#fff;font-size:16px;margin:10px 0 0}
+dialog .x{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:var(--pink);color:var(--ink);font-size:24px;cursor:pointer}
+.js .hero h1 .w{display:inline-block;animation:up .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*55ms)}
+.js .intro>div{animation:up .8s .45s cubic-bezier(.2,.8,.2,1) both}
+.js #ribbons{animation:wipe 1.3s .25s cubic-bezier(.6,0,.2,1) both}
+.js .lane>*{animation:up .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.75s + var(--i)*80ms)}
+@keyframes up{from{opacity:0;transform:translateY(34px)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.rv{opacity:0;transform:translateY(46px)}
+.rv.in{opacity:1;transform:none;transition:opacity .7s ease calc(var(--d,0)*90ms),transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--d,0)*90ms)}
+.ph h2.rv{transform:translateX(-70px)}
+.ph h2.rv.in{transform:none}
+.stage,.thumb{transition:transform .35s ease-out}
+.thumb img{transition:scale .5s cubic-bezier(.2,.8,.2,1)}
+.mini:hover .thumb img{scale:1.06}
+#prog{transition:background .4s}
+.seats i.pop{animation:pop .28s ease-out}
+@keyframes pop{from{transform:scale(.2)}60%{transform:scale(1.35)}}
+.again{margin-left:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important;animation:none!important}}
+@media(max-width:1100px){.lane span{display:none}.lane>svg{margin-left:auto}}
+@media(max-width:1000px){.scene{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:900px){.minis{grid-template-columns:minmax(0,1fr)}.intro,.pbody,.rankh,.etat,#projets .sh{grid-template-columns:minmax(0,1fr)}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tl li{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.tl p{grid-column:2}:root{--zone:36%}}
+@media(max-width:600px){:root{--zone:27%;--lane:50px}nav .wrap{gap:14px;min-height:60px}.me{font-size:16px}nav a.l{font-size:15px}.lane{gap:10px}.lane b{font-size:17px}.tl li{grid-template-columns:minmax(0,1fr)}.tl p{grid-column:1}nav a.opt{display:none}.duel{grid-template-columns:minmax(0,1fr)}.rank li{grid-template-columns:minmax(0,1fr) 4.6em}.rank li>div:first-child{grid-column:1/-1}.rank .t{height:20px}.rank li strong{font-size:20px}.logo{width:200px;padding:14px 18px}.fac{gap:7px;padding:12px 8px 0}.win{min-height:88px}.todo li{font-size:15px}.todo em{flex:none}.win span{font-size:11.5px}.vz{padding:14px;height:270px}.steps li{font-size:12px}.nd span{width:52px;height:52px}.chain .nd+.nd::before{top:24px;right:calc(50% + 26px);width:calc(100% - 52px)}.nd b{font-size:14px}.vz .chain small{font-size:12.5px}.vz svg{width:25px;height:25px}.xch{grid-template-columns:76px minmax(0,1fr) 76px}.xch span{width:68px;height:68px}.mis h3{font-size:22px}.cw{grid-template-columns:minmax(0,1fr)}.cw-side{display:none}.cw-main{min-height:640px}.cw-form label{display:none}.cw-form input{flex:1}.cw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cw-pic{height:88px}.cw-pic i{width:66px;height:66px;font-size:28px}.cw-card{grid-template-columns:minmax(0,1fr);gap:18px}.cw-card .cw-pic{height:170px}.test{grid-template-columns:minmax(0,1fr)}.test strong,.test span{grid-row:auto;grid-column:auto;justify-self:start}.links .btn{font-size:15px;padding:0 16px}.big{border-radius:12px}}
 </style>
 </head>
 <body>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
 <div id="prog"></div>
 <nav aria-label="Sections"><div class="wrap">
-  <a class="me" href="#top"><i>W</i>Willem Kraiem</a>
-  <a class="l" href="#parcours">Parcours</a>
+  <a class="me" href="#top">Willem Kraiem</a>
+  <a class="l opt" href="#stage">Stage</a>
   <a class="l" href="#projets">Projets</a>
+  <a class="l" href="#parcours">Parcours</a>
   <a class="l" href="#contact">Contact</a>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
-  <span class="hand">Bonjour, je suis Willem Kraiem.</span><span class="status"><i></i>ouvert à un poste de data engineer ou de développeur Java</span>
-  <h1>Je construis des API et des pipelines de données <mark>qui tiennent la charge</mark>.</h1>
-  <p class="lead">Ingénieur logiciel Java, diplômé de Télécom Saint-Étienne en 2026 (option Big Data), aujourd'hui ouvert à un poste de <b>data engineer</b> ou de <b>développeur Java</b>. Deux expériences en back-end Java chez Aubay et Sopra Steria, et des projets qui vont de l'API Spring Boot au modèle PyTorch. Six d'entre eux ci-dessous, chacun avec ses vraies captures.</p>
-  <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">Docker</span><span class="chip">Git</span></div>
-  <div class="who">
-    <span class="hand">Vous recrutez plutôt un…</span>
-    <button class="btn" id="w-java" aria-pressed="true">développeur Java</button>
-    <button class="btn" id="w-data" aria-pressed="false">data engineer</button>
+<header class="hero" id="top">
+  <div class="wrap intro">
+    <h1><span class="w" style="--i:0">Je</span> <span class="w" style="--i:1">suis</span> <span class="w" style="--i:2">Willem,</span> <span class="w" style="--i:3">ingénieur</span> <span class="w" style="--i:4">logiciel.</span> <span class="w" style="--i:5">Je</span> <span class="w" style="--i:6">fais</span> <span class="w" style="--i:7">du</span> <span class="w" style="--i:8">back-end</span> <span class="w" style="--i:9">Java</span> <span class="w" style="--i:10">et</span> <span class="w" style="--i:11">de</span> <span class="w" style="--i:12">la</span> <span class="w" style="--i:13">data.</span></h1>
+    <div>
+      <p class="lead">Diplômé de Télécom Saint-Étienne en 2026, je suis passé par Sopra Steria et Aubay. Je cherche un poste de data engineer ou de développeur Java.</p>
+      <div class="who"><span>Vous recrutez plutôt un…</span>
+        <button class="btn" id="w-java" aria-pressed="true">développeur Java</button>
+        <button class="btn" id="w-data" aria-pressed="false">data engineer</button>
+      </div>
+    </div>
   </div>
-  <p id="focus"></p>
-  <div class="cards" id="cards"><a class="card" href="#p-flashsale" data-k="flashsale" style="--c:#ff9f6b"><span class="num">01</span><b>Flash Sale</b><span>10 000 acheteurs, 500 places, zéro survente.</span></a><a class="card" href="#p-comic" data-k="comic" style="--c:#7fd3ff"><span class="num">01</span><b>Comic World</b><span>Appli de bureau Java branchée sur l&#x27;API ComicVine.</span></a><a class="card" href="#p-ecopulse" data-k="ecopulse" style="--c:#c8ec6c"><span class="num">01</span><b>EcoPulse</b><span>Air, météo et pollens croisés heure par heure.</span></a><a class="card" href="#p-monitoring" data-k="monitoring" style="--c:#8de5d6"><span class="num">01</span><b>Monitoring de serveurs</b><span>Agent Python, tableau de bord et CI/CD.</span></a><a class="card" href="#p-footdb" data-k="footdb" style="--c:#c9b6ff"><span class="num">01</span><b>FootDB</b><span>Base de séries temporelles en Go.</span></a><a class="card" href="#p-pictionary" data-k="pictionary" style="--c:#ffd166"><span class="num">01</span><b>Pictionary ML</b><span>Un CNN qui reconnaît un dessin en direct.</span></a></div>
-</div></header>
+  <div class="flow" id="flow"><svg id="ribbons" aria-hidden="true"></svg><div class="lanes" id="cards"><a class="lane" href="#stage" data-k="sopra" style="--c:#ff8db4"><b>Stage Sopra Steria</b><span>Six mois sur des API REST en Java</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 3v17M4.500 12.500 12 20l7.500-7.500"/></svg></a>
+<a class="lane" href="#p-flashsale" data-k="flashsale" style="--c:#ff7d55"><b>Flash Sale</b><span>API de réservation, chez Aubay Solutec</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 3v17M4.500 12.500 12 20l7.500-7.500"/></svg></a>
+<a class="lane" href="#p-comic" data-k="comic" style="--c:#9ad0f5"><b>Comic World</b><span>Appli de bureau en Java, à cinq</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 3v17M4.500 12.500 12 20l7.500-7.500"/></svg></a>
+<a class="lane" href="#p-ecopulse" data-k="ecopulse" style="--c:#dfe86a"><b>EcoPulse</b><span>Air et météo pour les coureurs</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 3v17M4.500 12.500 12 20l7.500-7.500"/></svg></a>
+<a class="lane" href="#p-monitoring" data-k="monitoring" style="--c:#9fdcbc"><b>Monitoring de serveurs</b><span>Suivi de serveurs, projet d'équipe</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 3v17M4.500 12.500 12 20l7.500-7.500"/></svg></a>
+<a class="lane" href="#p-footdb" data-k="footdb" style="--c:#c7b2f7"><b>FootDB</b><span>Découverte de Go, projet de cours</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 3v17M4.500 12.500 12 20l7.500-7.500"/></svg></a>
+<a class="lane" href="#p-pictionary" data-k="pictionary" style="--c:#ffc845"><b>Pictionary ML</b><span>Reconnaissance de dessins, projet d'équipe</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 3v17M4.500 12.500 12 20l7.500-7.500"/></svg></a>
+</div></div>
+</header>
 
-<section id="parcours"><div class="wrap">
-  <div class="sh"><span class="hand">de la prépa au back-end Java</span><h2>Parcours</h2></div>
-  <ol class="tl"><li style="--c:#c9b6ff"><time>2020 → 2022</time><h3>Classe préparatoire PTSI</h3><div class="org"><u>Lycée Vaucanson</u>, Grenoble</div><p>Physique, technologie et sciences de l&#x27;ingénieur.</p></li><li style="--c:#8de5d6"><time>2023</time><h3>Stage opérationnel</h3><div class="org"><u>KPIMMO</u>, Grenoble</div><p>Maquettes de site web, études de marché et analyse concurrentielle.</p></li><li style="--c:#c8ec6c"><time>2025</time><h3>Stage développement web</h3><div class="org"><u>CICAPE</u>, Tunisie</div><p>Module CRM sous Odoo et intégration d&#x27;API gouvernementales pour automatiser la prospection d&#x27;entreprises.</p></li><li style="--c:#7fd3ff"><time>2022 → 2026</time><h3>Diplôme d&#x27;ingénieur</h3><div class="org"><u>Télécom Saint-Étienne</u>, Saint-Étienne</div><p>Majeure Informatique, mineure Réseau, option Big Data.</p></li><li style="--c:#ff9f6b"><time>2026</time><h3>Stage développement Java</h3><div class="org"><u>Sopra Steria Real Estate Software</u>, Lyon</div><p>API et fonctionnalités back-end Java testées avec Bruno. Traitements batch qui automatisent des flux de données métiers. Maintenance d&#x27;applications Struts, Uniface et Java en équipe Agile.</p></li><li style="--c:#ffd166"><time>2026</time><h3>Ingénieur de développement Java</h3><div class="org"><u>Aubay Solutec</u>, Paris</div><p>Projet Lab&#x27;Innov : API de réservation anti-survente en Java, Spring Boot, PostgreSQL et Angular, testée avec JUnit. État de l&#x27;art sur l&#x27;automatisation de la QA par l&#x27;IA, appliqué à cette API.</p></li></ol>
-  <div class="tools">
-    <div class="tool"><span class="hand">Back-end Java</span><p>Java, Spring Boot, API REST, JUnit, Maven, Struts, Swing</p></div>
-    <div class="tool"><span class="hand">Données</span><p>SQL, PostgreSQL, MySQL, Python (Pandas, NumPy), batch, séries temporelles, PyTorch</p></div>
-    <div class="tool"><span class="hand">Outillage</span><p>Git, Docker, GitLab CI/CD, GitHub Actions, Linux, AWS, Jira, Bruno</p></div>
-    <div class="tool"><span class="hand">Front-end</span><p>Angular et React (bases), TypeScript, Qt</p></div>
+<section class="stagesec" id="stage" style="--c:#ff8db4"><div class="wrap">
+  <header class="ph sopra-h"><div><h2>Stage chez Sopra Steria</h2><p>Développement d'API REST et évolution de progiciels, mars à août 2026, Lyon</p></div><img class="logo" src="img/sopra-real-estate.png" alt="Logo Sopra Real Estate Software" width="720" height="193"></header>
+  <div class="pbody">
+    <div class="ptext"><p>Sopra Steria Real Estate Software fait des logiciels pour les bailleurs : ils y gèrent leurs logements, leurs locataires et leurs comptes. J'y ai fait mon stage de fin d'études comme développeur Java, dans deux équipes : IKOS, puis ULIS.</p><p>Le plus dur n'était pas d'écrire du Java. C'était de comprendre un logiciel construit pendant des années avant d'y toucher.</p></div>
+    <aside class="hood"><h3>Technos</h3><div class="chips"><span class="chip">Java</span><span class="chip">API REST</span><span class="chip">SQL</span><span class="chip">Oracle</span><span class="chip">Batch</span><span class="chip">XML</span><span class="chip">Struts</span><span class="chip">Uniface</span><span class="chip">Bruno</span></div></aside>
+  </div>
+  <div class="scene">
+    <div class="street">
+      <p class="hint">Un immeuble par logiciel, une fenêtre par mission. Cliquez.</p>
+      <div class="blds">
+        <div class="bld ikos"><div class="roof" aria-hidden="true"></div><div class="fac"><h3>IKOS</h3><button class="win" data-m="0" aria-pressed="true" style="--n:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4 3 12l5 8M16 4l5 8-5 8M13.500 6l-3 12"/></svg><span>API REST</span></button><button class="win" data-m="1" aria-pressed="false" style="--n:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h15l-4-4M21 16H6l4 4"/></svg><span>CAF</span></button><button class="win" data-m="2" aria-pressed="false" style="--n:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.500"/><path d="M2 20c0-4 2.500-6 6-6s6 2 6 6M16 5c2 .3 3 1.600 3 3.200S18 11 16 11.300M18 14.500c2.500.7 4 2.500 4 5.500"/></svg><span>Accueil</span></button><div class="door" aria-hidden="true"></div></div></div>
+        <div class="bld ulis"><div class="roof" aria-hidden="true"><i></i><i></i></div><div class="fac"><h3>ULIS</h3><button class="win" data-m="3" aria-pressed="false" style="--n:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 3l9 6ZM5 9v9M10 9v9M14 9v9M19 9v9M3 21h18"/></svg><span>Banque</span></button><button class="win" data-m="4" aria-pressed="false" style="--n:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z"/></svg><span>Sinistres</span></button><button class="win" data-m="5" aria-pressed="false" style="--n:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3ZM3 10h18M9 10v9M15 10v9"/></svg><span>Montant HT</span></button><button class="win" data-m="6" aria-pressed="false" style="--n:6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.500 9.500 18 20 6"/></svg><span>Validation</span></button><button class="win" data-m="7" aria-pressed="false" style="--n:7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0ZM3 12h5M16 12h5M4 5l4 3M20 5l-4 3M4 20l4-4M20 20l-4-4M12 9v10"/></svg><span>Recette</span></button><div class="door" aria-hidden="true"></div></div></div>
+      </div>
+    </div>
+    <div class="big pane" id="pane">
+      <div class="strip" aria-hidden="true"><div class="bars"><i data-m="0" style="left:0.54%;width:44.02%"></i><i data-m="1" style="left:44.57%;width:7.61%"></i><i data-m="2" style="left:52.17%;width:9.78%"></i><i data-m="3" style="left:61.96%;width:2.17%"></i><i data-m="4" style="left:65.22%;width:5.98%"></i><i data-m="5" style="left:71.20%;width:4.35%"></i><i data-m="6" style="left:76.63%;width:16.85%"></i><i data-m="7" style="left:93.48%;width:4.89%"></i></div><div class="mo"><span>mars</span><span>avril</span><span>mai</span><span>juin</span><span>juil.</span><span>août</span></div></div>
+      <div class="miss"><article class="mis" data-m="0"><div class="vz"><div class="api"><div class="apib"><span>Assurer un locataire</span><button class="pill" data-api="ok">Envoyer</button><button class="pill" data-api="ko">Avec une erreur</button></div><ol class="steps"><li>Demande reçue</li><li>Dates contrôlées</li><li>Service métier</li><li>Enregistré</li></ol><pre id="api-out" aria-live="polite"></pre></div></div><h3>Ouvrir IKOS avec des API REST</h3><p class="when">2 mars au 21 mai</p><p>Beaucoup d'actions n'étaient possibles que depuis les écrans du logiciel. J'ai développé cinq API pour que d'autres applications puissent aussi les faire : suivre les étapes d'une affaire, créer ou modifier l'assurance d'un locataire, mettre à jour un contact, dupliquer un profil utilisateur.</p><p>À chaque fois, j'ai écrit les contrôles et des messages d'erreur clairs, puis testé avec Bruno.</p></article>
+<article class="mis" data-m="1" hidden><div class="vz"><div class="xch"><div class="nd"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9v11h12V9M10 20v-6h4v6"/></svg></span><b>CAF</b></div><div class="rail" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6ZM14 3v5h5"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6ZM14 3v5h5"/></svg></i></div><div class="nd"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4 3 12l5 8M16 4l5 8-5 8M13.500 6l-3 12"/></svg></span><b>IKOS</b></div></div></div><h3>Faire évoluer les échanges avec la CAF</h3><p class="when">22 mai au 4 juin</p><p>Un traitement automatique échange des données avec la Caisse d'allocations familiales. J'ai analysé son fonctionnement, puis adapté le code aux nouvelles règles de gestion et vérifié les fichiers échangés.</p></article>
+<article class="mis" data-m="2" hidden><div class="vz"><div class="todo" id="todo"><div class="todoh"><b>Mes tâches</b><button class="pill" id="todo-b" aria-pressed="false">Remplacer Léa</button></div><ul><li>Valider une facture</li><li>Rappeler un locataire</li><li class="x">Signer un bail <em>Léa</em></li><li class="x">Planifier une visite <em>Léa</em></li></ul></div></div><h3>Afficher les remplacements sur la page d'accueil</h3><p class="when">5 au 22 juin</p><p>Quand une personne en remplace une autre, elle doit voir ses tâches dans son bloc « Mes tâches ». Ce n'était pas toujours le cas, selon la façon dont on arrivait sur la page. J'ai rendu cet affichage dynamique.</p><p>Un cas particulier m'a résisté : il fallait sans doute surcharger une fonction standard du logiciel, ce que je ne maîtrisais pas encore.</p></article>
+<article class="mis" data-m="3" hidden><div class="vz"><div class="dat"><div class="xml"><small>Fichier de la banque</small><code>&lt;date&gt;<mark>23 juin</mark>&lt;/date&gt;</code></div><div class="av"><small>Avant</small><b>26 juin</b><span>date du jour</span></div><div class="ap"><small>Après</small><b>23 juin</b><span>vraie date</span></div></div></div><h3>Corriger la date des encaissements bancaires</h3><p class="when">23 au 26 juin</p><p>Un batch lit les fichiers XML envoyés par les banques et les intègre en comptabilité. Il enregistrait toujours la date du jour. Maintenant, il prend la date de la banque quand elle est dans le fichier, et garde l'ancien comportement sinon.</p><p>J'ai mené cette évolution du début à la fin : analyse, code, jeux de tests et validation.</p></article>
+<article class="mis" data-m="4" hidden><div class="vz"><div class="chain"><div class="nd" style="--n:0"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z"/></svg></span><b>Fuite</b><small>déclarée</small></div><div class="nd" style="--n:1"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9v11h12V9M10 20v-6h4v6"/></svg></span><b>Logement</b><small>retrouvé</small></div><div class="nd" style="--n:2"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3-7 8-7s8 2 8 7"/></svg></span><b>Locataire</b><small>identifié</small></div><div class="nd" style="--n:3"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3ZM3 6l9 7 9-7"/></svg></span><b>Mail</b><small>envoyé</small></div></div></div><h3>Envoyer des mails lors d'un sinistre</h3><p class="when">29 juin au 9 juillet</p><p>Quand un sinistre est traité dans le logiciel, des mails doivent partir aux bonnes personnes. J'ai fait en sorte que les destinataires soient trouvés automatiquement à partir du logement et du locataire.</p></article>
+<article class="mis" data-m="5" hidden><div class="vz"><table class="tab"><thead><tr><th>Travaux</th><th>TTC</th><th class="new">HT</th></tr></thead><tbody><tr><td>Plomberie</td><td>120 €</td><td class="new">100 €</td></tr><tr><td>Électricité</td><td>240 €</td><td class="new">200 €</td></tr><tr><td>Peinture</td><td>360 €</td><td class="new">300 €</td></tr></tbody></table></div><h3>Ajouter le montant HT dans un écran comptable</h3><p class="when">10 au 17 juillet</p><p>Une colonne de plus dans un tableau, mais dans un écran écrit en Uniface, une technologie ancienne que je découvrais. Le plus long a été de comprendre comment l'écran était construit.</p></article>
+<article class="mis" data-m="6" hidden><div class="vz"><div class="chain"><div class="nd" style="--n:0"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6ZM14 3v5h5"/></svg></span><b>Dépense</b><small>créée</small></div><div class="nd" style="--n:1"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3-7 8-7s8 2 8 7"/></svg></span><b>Léa</b><small>créatrice</small></div><div class="nd" style="--n:2"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.500"/><path d="M2 20c0-4 2.500-6 6-6s6 2 6 6M16 5c2 .3 3 1.600 3 3.200S18 11 16 11.300M18 14.500c2.500.7 4 2.500 4 5.500"/></svg></span><b>Karim</b><small>son responsable</small></div><div class="nd" style="--n:3"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.500 9.500 18 20 6"/></svg></span><b>Validation</b><small>envoyée à Karim</small></div></div></div><h3>Faire valider une dépense par le bon responsable</h3><p class="when">20 juillet au 19 août</p><p>Le logiciel envoie chaque étape de validation à quelqu'un. J'ai ajouté une règle pour l'envoyer au responsable de la personne qui a créé la dépense. Avant, il fallait un développement spécifique pour chaque client qui le demandait.</p><p>C'est la mission la plus technique du stage : du Java et des requêtes SQL au cœur du moteur de workflow, avec les délégations et les cas à plusieurs responsables.</p></article>
+<article class="mis" data-m="7" hidden><div class="vz"><ul class="chk"><li style="--n:0">Reproduire le bug</li><li style="--n:1">Trouver son origine</li><li style="--n:2">Corriger</li><li style="--n:3">Vérifier</li></ul></div><h3>Corriger les retours de recette</h3><p class="when">fin août</p><p>J'ai repris les anomalies remontées pendant les tests, sur ce que j'avais développé : retrouver l'origine, corriger, vérifier.</p></article>
+</div>
+      <div class="pgo"><button class="pill" id="m-next">Mission suivante</button><span>Schémas refaits pour ce portfolio, données inventées.</span></div>
+    </div>
   </div>
 </div></section>
 
 <section id="projets"><div class="wrap">
-  <div class="sh"><span class="hand">cliquez, essayez, zoomez</span><h2>Projets</h2></div>
-  <div id="plist">
-  <article class="proj" id="p-flashsale" data-k="flashsale" data-t="java data" style="--c:#ff9f6b">
-    <header class="ph"><span class="bignum">01</span><div><h2>Flash Sale</h2><span class="hand sub">vendre 500 places, pas une de plus</span></div></header>
+  <div class="sh"><h2>Projets</h2><p id="focus"></p></div>
+  </div><div id="plist">
+  <article class="proj" id="p-flashsale" data-k="flashsale" data-t="java data" style="--c:#ff7d55"><div class="wrap">
+    <header class="ph"><h2><a href="https://github.com/Willem949/codeSurvente">Flash Sale<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 20 20 4M7 4h13v13"/></svg></a></h2><p>API de réservation faite chez Aubay Solutec, pour le Lab'Innov</p></header>
     <div class="pbody">
-      <div class="ptext"><p>Quand des milliers de personnes réservent en même temps, la version naïve <mark>vend des places qui n'existent pas</mark>. J'ai écrit le test qui le prouve, puis comparé cinq corrections avec de vraies mesures de charge.</p><p>Plusieurs instances Spring Boot sans état : PostgreSQL reste la seule source de vérité, Redis répond aux perdants sans toucher la base. File d'attente virtuelle, pré-réservation qui expire, clés d'idempotence.</p><a class="repo" href="https://github.com/Willem949/codeSurvente">Voir le code sur GitHub ↗</a></div>
-      <aside class="hood"><span class="hand">Sous le capot</span><p>Projet personnel. Mesures Gatling en local et en CI, métriques Prometheus et Grafana.</p><div class="chips"><span class="chip">Java 25</span><span class="chip">Spring Boot 4</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">Gatling</span><span class="chip">JUnit 5</span></div></aside>
+      <div class="ptext"><p>Que se passe-t-il quand des milliers de personnes réservent les mêmes places au même moment ? Si le code est naïf, on en vend trop. J'ai d'abord écrit un test qui reproduit le problème, puis j'ai comparé quatre façons de le corriger dans PostgreSQL.</p><p>Autour, j'ai ajouté ce qu'il faut pour une vraie vente : une file d'attente, une place gardée dix minutes le temps de payer, une protection contre le double clic, et Redis pour répondre « complet » sans toucher la base.</p><a class="repo" href="https://github.com/Willem949/codeSurvente">Voir le code sur GitHub ↗</a></div>
+      <aside class="hood"><h3>Technos</h3><div class="chips"><span class="chip">Java 25</span><span class="chip">Spring Boot 4</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">Angular</span><span class="chip">JUnit 5</span><span class="chip">Gatling</span><span class="chip">Grafana</span></div></aside>
     </div>
-    <div class="big" style="--c:#ff9f6b">
-        <div class="bighead"><span class="hand">Lancez 1 000 réservations →</span><div class="pills" id="strats"><button class="pill" data-s="naive" aria-pressed="true">Naïve</button><button class="pill" data-s="atomic" aria-pressed="false">UPDATE atomique</button><button class="pill" data-s="pess" aria-pressed="false">Verrou pessimiste</button><button class="pill" data-s="opt" aria-pressed="false">Verrou optimiste</button><button class="pill" data-s="check" aria-pressed="false">Contrainte CHECK</button></div></div>
-        <div class="sim">
-          <div class="seats-wrap"><div class="seats" id="seats" aria-hidden="true"></div><div class="legend"><span><i class="lg ok"></i>place vendue</span><span><i class="lg bad"></i>vendue en trop</span><span><i class="lg no"></i>refusée</span></div></div>
-          <div class="readout">
-            <div class="ro"><small>Réservations acceptées</small><strong id="r-acc">0</strong></div>
-            <div class="ro"><small>Places en stock</small><strong>500</strong></div>
-            <div class="ro"><small>Vendues en trop</small><strong id="r-over">0</strong></div>
-            <div class="ro"><small>Latence p99 (Gatling, 500 req/s)</small><strong id="r-p99">–</strong></div>
-            <p class="note" id="r-note"></p>
+    <div class="big fs">
+      <div class="bighead"><h3>1 000 personnes, 500 places, au même moment</h3><button class="pill go" id="again">Relancer</button></div>
+      <div class="duel">
+        <div><h4>Code naïf</h4><div class="seats" id="g-bad" aria-hidden="true"></div><p class="res"><strong id="n-bad">1 000</strong> réservations acceptées. <em>500 personnes ont réservé une place qui n'existe pas.</em></p></div>
+        <div><h4>Code corrigé</h4><div class="seats" id="g-ok" aria-hidden="true"></div><p class="res"><strong id="n-ok">500</strong> réservations acceptées. Les 500 autres voient « complet ».</p></div>
+      </div>
+      <div class="legend"><span><i class="lg ok"></i>place vendue</span><span><i class="lg bad"></i>vendue en trop</span><span><i class="lg no"></i>refusée</span></div>
+    </div>
+    <div class="rank">
+      <div class="rankh"><h3>Quelle correction est la plus rapide ?</h3><p>Les quatre évitent la survente. La différence, c'est le temps d'attente : 99 % des réponses arrivent plus vite que le temps affiché.</p></div>
+      <ol id="bench">
+        <li><div><b>UPDATE conditionnel</b><span>Une seule requête retire une place s'il en reste. C'est la plus simple, et elle gagne.</span></div><div class="t"><i style="--w:1.5%"></i></div><strong>6 ms</strong></li>
+        <li><div><b>Verrou pessimiste</b><span>On bloque la ligne, les autres attendent leur tour.</span></div><div class="t"><i style="--w:5.7%"></i></div><strong>30 ms</strong></li>
+        <li><div><b>Verrou optimiste</b><span>On tente, et on recommence si quelqu'un est passé avant.</span></div><div class="t"><i style="--w:80.4%"></i></div><strong>422 ms</strong></li>
+        <li><div><b>Contrainte CHECK</b><span>La base refuse un stock négatif. Chaque refus coûte une erreur à annuler.</span></div><div class="t"><i style="--w:100%"></i></div><strong>525 ms</strong></li>
+      </ol>
+      <p class="how">Mesuré avec Gatling : 10 000 acheteurs en 20 secondes. Au début mes chiffres ne valaient rien, parce que Gatling, l'appli et PostgreSQL se disputaient le processeur du même portable. J'ai donc réservé des cœurs à chacun.</p>
+    </div>
+    <div class="etat" id="etat">
+      <div class="etxt"><h3>L'état de l'art : l'IA peut‑elle tester à notre place ?</h3><p>Toujours chez Aubay Solutec, j'écris un état de l'art sur l'automatisation de la QA par l'IA. La question : qu'est-ce que l'IA apporte vraiment pour tester une application Java, et où sont ses limites ?</p><p>Un outil peut générer des tests qui passent partout dans le code sans rien vérifier. La couverture monte, la qualité non. Pour le voir, on glisse exprès un bug et on regarde si un test échoue : ce sont les tests de mutation.</p><p>Le document est en cours. La suite prévue : comparer les outils et les essayer sur Flash Sale.</p></div>
+      <div class="big mut" id="mut">
+        <pre><code>boolean resteUnePlace(int stock) {
+  return stock <b id="m-op">&gt;</b> 0;
+}</code></pre>
+        <button class="pill" id="m-go" aria-pressed="false">Glisser un bug</button>
+        <div class="tests" aria-live="polite">
+          <div class="test" id="t-a"><code>resteUnePlace(0);</code><span>Couverture 100 %</span><strong>Test réussi</strong></div>
+          <div class="test" id="t-b"><code>assertFalse(resteUnePlace(0));</code><span>Couverture 100 %</span><strong>Test réussi</strong></div>
+        </div>
+        <p class="foot" id="m-note">Deux tests, même couverture. Glissez un bug pour voir lequel sert à quelque chose.</p>
+      </div>
+    </div>
+  </div></article>
+  <article class="proj" id="p-comic" data-side data-k="comic" data-t="java" style="--c:#9ad0f5"><div class="wrap">
+    <header class="ph"><h2><a href="https://github.com/Willem949/comic-world">Comic World<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 20 20 4M7 4h13v13"/></svg></a></h2><p>Application de bureau en Java, projet à cinq</p></header>
+    <div class="pbody">
+      <div class="ptext"><p>L'appli permet de chercher des comics dans la base ComicVine et de gérer sa collection. Interface en Swing, données dans MySQL.</p><p>J'ai codé la bibliothèque personnelle : ajouter ou supprimer un comic, suivre sa lecture, filtrer, changer de page. Je me suis aussi occupé des doublons dans les favoris et la liste d'achats, du changement de pseudo et de mot de passe, et des tests de connexion à la base et à l'API.</p><a class="repo" href="https://github.com/Willem949/comic-world">Voir le code sur GitHub ↗</a></div>
+      <aside class="hood"><h3>Technos</h3><p>Projet de Télécom Saint-Étienne, avec GitLab et des merge requests.</p><div class="chips"><span class="chip">Java 11</span><span class="chip">Swing</span><span class="chip">MySQL</span><span class="chip">JDBC</span><span class="chip">Maven</span></div></aside>
+    </div>
+    <div class="big" style="--c:#9ad0f5" data-car>
+        <div class="bighead"><div class="pills"><button class="pill" data-i="-1" aria-pressed="true">Chercher un personnage</button><button class="pill" data-i="0" aria-pressed="false">Capture : accueil</button><button class="pill" data-i="1" aria-pressed="false">Capture : fiche</button></div></div>
+        <div class="cw demo" data-cap="Version web refaite pour ce portfolio, avec quelques personnages. La vraie appli cherche dans toute la base ComicVine et affiche leurs images.">
+          <div class="cw-top">Comic World</div>
+          <div class="cw-side" aria-hidden="true"><span>☰</span><span>Mes favoris</span><span>Ma liste d'achats</span><span>Ma bibliothèque</span><span>Recommandations</span><span>Paramètres</span></div>
+          <div class="cw-main">
+            <form class="cw-form" id="cw-form" role="search"><label for="cw-q">Personnage</label><input id="cw-q" type="search" autocomplete="off" placeholder="Spider-Man" enterkeyhint="search"><button>Rechercher</button></form>
+            <p class="cw-try">Essayez <button type="button" data-q="spider">spider</button><button type="button" data-q="Astérix">Astérix</button><button type="button" data-q="Bruce Wayne">Bruce Wayne</button></p>
+            <div class="cw-view" id="cw-view" aria-live="polite"></div>
+            <div class="cw-foot"><button type="button" id="cw-back" aria-label="Retour" disabled>←</button><span id="cw-count"></span></div>
           </div>
         </div>
-        <div class="bench" id="bench"></div>
-        <p class="foot">Chiffres du dépôt : test de 1 000 réservations simultanées sur 500 places, puis tir Gatling à 500 req/s (docs/BENCHMARK.md). L'animation illustre les résultats, elle ne les recalcule pas.</p>
+        <div class="stage" hidden style="aspect-ratio:1600/873"><button class="slide on" data-z data-cap="L&#x27;accueil : comics populaires chargés depuis l&#x27;API ComicVine."><img src="img/comicworld-accueil.jpg" alt="L&#x27;accueil : comics populaires chargés depuis l&#x27;API ComicVine." loading="lazy" width="1600" height="873"></button><button class="slide" data-z data-cap="Recherche par personnage et fiche détaillée."><img src="img/comicworld-personnage.jpg" alt="Recherche par personnage et fiche détaillée." loading="lazy" width="1200" height="661"></button></div>
+        <p class="foot cap">Version web refaite pour ce portfolio, avec quelques personnages. La vraie appli cherche dans toute la base ComicVine et affiche leurs images.</p>
       </div>
-  </article>
-  <article class="proj" id="p-comic" data-k="comic" data-t="java" style="--c:#7fd3ff">
-    <header class="ph"><span class="bignum">01</span><div><h2>Comic World</h2><span class="hand sub">une bibliothèque de comics en Java</span></div></header>
+  </div></article>
+  <article class="proj" id="p-ecopulse" data-k="ecopulse" data-t="data java" style="--c:#dfe86a"><div class="wrap">
+    <header class="ph"><h2><a href="https://github.com/Willem949/ecopulse">EcoPulse<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 20 20 4M7 4h13v13"/></svg></a></h2><p>Appli web et mobile pour les coureurs, projet personnel</p></header>
     <div class="pbody">
-      <div class="ptext"><p>Une application de bureau pour explorer les comics de la base ComicVine et gérer sa collection. Projet à cinq, en couches : interface Swing, services, accès aux données MySQL.</p><p><mark>Ma part : la bibliothèque personnelle</mark> (ajout, suppression, états de lecture), la liste d'achats et les favoris sans doublons, la mise à jour du profil, et les tests JUnit de la base et de l'API.</p><a class="repo" href="https://github.com/Willem949/comic-world">Voir le code sur GitHub ↗</a></div>
-      <aside class="hood"><span class="hand">Sous le capot</span><p>Équipe de 5, Télécom Saint-Étienne. Build Maven en JAR exécutable, GitLab en merge requests.</p><div class="chips"><span class="chip">Java 11</span><span class="chip">Swing</span><span class="chip">MySQL</span><span class="chip">JDBC</span><span class="chip">Maven</span><span class="chip">JUnit</span></div></aside>
+      <div class="ptext"><p>EcoPulse donne le meilleur moment de la journée pour aller courir. L'appli regarde heure par heure la qualité de l'air, la chaleur, l'humidité, le vent, la pluie et les UV, et en tire une note.</p><p>Le serveur relève chaque heure les villes suivies auprès d'API publiques (Open-Meteo, WAQI) et garde l'historique dans PostgreSQL. L'API est en Node.js, le site en Next.js et l'appli mobile en React Native.</p><a class="repo" href="https://github.com/Willem949/ecopulse">Voir le code sur GitHub ↗</a></div>
+      <aside class="hood"><h3>Technos</h3><div class="chips"><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">Cron</span><span class="chip">Next.js</span><span class="chip">React Native</span></div></aside>
     </div>
-    <div class="big" style="--c:#7fd3ff" data-car>
-        <div class="bighead"><span class="hand">Feuilletez l&#x27;appli →</span><div class="pills"><button class="pill" data-i="0" aria-pressed="true">Accueil</button><button class="pill" data-i="1" aria-pressed="false">Fiche personnage</button></div></div>
-        <div class="stage" style="aspect-ratio:1600/873"><button class="slide on" data-z data-cap="L&#x27;accueil : comics populaires chargés depuis l&#x27;API ComicVine."><img src="img/comicworld-accueil.jpg" alt="L&#x27;accueil : comics populaires chargés depuis l&#x27;API ComicVine." loading="lazy" width="1600" height="873"></button><button class="slide" data-z data-cap="Recherche par personnage et fiche détaillée."><img src="img/comicworld-personnage.jpg" alt="Recherche par personnage et fiche détaillée." loading="lazy" width="1200" height="661"></button></div>
-        <p class="foot cap">L&#x27;accueil : comics populaires chargés depuis l&#x27;API ComicVine.</p>
-      </div>
-  </article>
-  <article class="proj" id="p-ecopulse" data-k="ecopulse" data-t="data java" style="--c:#c8ec6c">
-    <header class="ph"><span class="bignum">01</span><div><h2>EcoPulse</h2><span class="hand sub">à quelle heure courir aujourd&#x27;hui ?</span></div></header>
-    <div class="pbody">
-      <div class="ptext"><p>EcoPulse répond à une question simple : <mark>à quelle heure courir aujourd'hui ?</mark> Il croise heure par heure qualité de l'air, chaleur, humidité, vent, pluie et UV, puis donne une note et le meilleur créneau.</p><p>Des tâches planifiées collectent les données depuis des API publiques (Open-Meteo, WAQI) et les stockent dans PostgreSQL. API Node.js en TypeScript, site Next.js avec carte Leaflet, appli mobile React Native.</p><a class="repo" href="https://github.com/Willem949/ecopulse">Voir le code sur GitHub ↗</a></div>
-      <aside class="hood"><span class="hand">Sous le capot</span><p>Collecte planifiée, moteur de notation, web et mobile.</p><div class="chips"><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">Cron</span><span class="chip">Next.js</span><span class="chip">React Native</span></div></aside>
-    </div>
-    <div class="big" style="--c:#c8ec6c" data-car>
-        <div class="bighead"><span class="hand">Parcourez l&#x27;appli →</span><div class="pills"><button class="pill" data-i="0" aria-pressed="true">Aujourd&#x27;hui</button><button class="pill" data-i="1" aria-pressed="false">Carte</button></div></div>
+    <div class="big" style="--c:#dfe86a" data-car>
+        <div class="bighead"><span class="hand">Captures de l'appli</span><div class="pills"><button class="pill" data-i="0" aria-pressed="true">Aujourd&#x27;hui</button><button class="pill" data-i="1" aria-pressed="false">Carte</button></div></div>
         <div class="stage" style="aspect-ratio:1440/880"><button class="slide on" data-z data-cap="L&#x27;écran principal : le meilleur créneau du jour et sa note."><img src="img/ecopulse-accueil.jpg" alt="L&#x27;écran principal : le meilleur créneau du jour et sa note." loading="lazy" width="1440" height="880"></button><button class="slide" data-z data-cap="Carte des stations de mesure et des espaces verts autour de Paris."><img src="img/ecopulse-carte.jpg" alt="Carte des stations de mesure et des espaces verts autour de Paris." loading="lazy" width="1200" height="725"></button></div>
         <p class="foot cap">L&#x27;écran principal : le meilleur créneau du jour et sa note.</p>
       </div>
+  </div></article>
+</div>
+  <div class="wrap team"><h2>Projets d’équipe, où ma part est plus petite</h2></div>
+  <div class="minis">
+  <article class="mini" id="p-monitoring" data-k="monitoring" style="--c:#9fdcbc">
+    <button class="thumb" data-z data-cap="Le tableau de bord, lancé sur une machine locale."><img src="img/monitoring.jpg" alt="Le tableau de bord, lancé sur une machine locale." loading="lazy" width="1440" height="875"></button>
+    <h3>Monitoring de serveurs</h3>
+    <p>Un agent relève le processeur, la mémoire et le disque de plusieurs serveurs, et un tableau de bord les affiche en direct. Projet à quatre.</p><p>Sur le tableau de bord, j'ai travaillé sur Docker : l'image de base, ses dépendances et une image à part pour lancer l'appli.</p>
+    <div class="chips"><span class="chip">Python</span><span class="chip">Dash</span><span class="chip">Docker</span><span class="chip">GitLab CI</span></div>
+    <a class="repo" href="https://github.com/Willem949/server-monitoring">Voir le code sur GitHub ↗</a>
   </article>
-  <article class="proj" id="p-monitoring" data-k="monitoring" data-t="data java" style="--c:#8de5d6">
-    <header class="ph"><span class="bignum">01</span><div><h2>Monitoring de serveurs</h2><span class="hand sub">surveiller des serveurs en direct</span></div></header>
-    <div class="pbody">
-      <div class="ptext"><p>Un agent Python expose les métriques de chaque serveur (CPU par cœur, RAM, disque) sur une API REST, et <mark>un tableau de bord les trace en temps réel</mark>.</p><p>Chaque commit passe par un pipeline GitLab CI : lint, analyse statique et tests, puis une image Docker est publiée dans le registre à chaque merge request.</p><a class="repo" href="https://github.com/Willem949/server-monitoring">Voir le code sur GitHub ↗</a></div>
-      <aside class="hood"><span class="hand">Sous le capot</span><p>Équipe de 4, Télécom Saint-Étienne.</p><div class="chips"><span class="chip">Python</span><span class="chip">Dash</span><span class="chip">Plotly</span><span class="chip">GitLab CI</span><span class="chip">Docker</span><span class="chip">Linux</span></div></aside>
-    </div>
-    <div class="big" style="--c:#8de5d6" data-car>
-        <div class="bighead"><span class="hand">Le tableau de bord en marche →</span></div>
-        <div class="stage" style="aspect-ratio:1440/875"><button class="slide on" data-z data-cap="Relevé en direct sur une machine locale."><img src="img/monitoring.jpg" alt="Relevé en direct sur une machine locale." loading="lazy" width="1440" height="875"></button></div>
-        <p class="foot cap">Relevé en direct sur une machine locale.</p>
-      </div>
+  <article class="mini" id="p-footdb" data-k="footdb" style="--c:#c7b2f7">
+    <button class="thumb" data-z data-cap="Le tableau de bord, avec les données d’un match simulé."><img src="img/footdb.jpg" alt="Le tableau de bord, avec les données d’un match simulé." loading="lazy" width="1440" height="1000"></button>
+    <h3>FootDB</h3>
+    <p>Une base de données faite pour enregistrer les statistiques d'un match de foot pendant qu'il se joue. Projet d'équipe, pour un cours sur les bases de données.</p><p>J'ai peu contribué au code. Pour moi, l'intérêt était surtout de découvrir Go.</p>
+    <div class="chips"><span class="chip">Go</span><span class="chip">BoltDB</span><span class="chip">API REST</span></div>
+    <a class="repo" href="https://github.com/Willem949/footdb">Voir le code sur GitHub ↗</a>
   </article>
-  <article class="proj" id="p-footdb" data-k="footdb" data-t="data" style="--c:#c9b6ff">
-    <header class="ph"><span class="bignum">01</span><div><h2>FootDB</h2><span class="hand sub">une base de données écrite de zéro</span></div></header>
-    <div class="pbody">
-      <div class="ptext"><p>FootDB stocke les statistiques d'un match en direct : vitesses, distances, possession, score. <mark>Le moteur de stockage est écrit de zéro en Go</mark> et exposé par une API REST.</p><p>Requêtes de type SQL avec fenêtres de temps et agrégats (AVG, MIN, MAX, SUM, COUNT), horodatages compressés en delta-of-delta (méthode Gorilla), persistance sur disque avec BoltDB, accès concurrents et tests unitaires.</p><a class="repo" href="https://github.com/Willem949/footdb">Voir le code sur GitHub ↗</a></div>
-      <aside class="hood"><span class="hand">Sous le capot</span><p>Projet de cours, Télécom Saint-Étienne.</p><div class="chips"><span class="chip">Go</span><span class="chip">Séries temporelles</span><span class="chip">Compression Gorilla</span><span class="chip">BoltDB</span><span class="chip">API REST</span><span class="chip">Docker</span></div></aside>
-    </div>
-    <div class="big" style="--c:#c9b6ff" data-car>
-        <div class="bighead"><span class="hand">Le tableau de bord →</span></div>
-        <div class="stage" style="aspect-ratio:1440/1000"><button class="slide on" data-z data-cap="Chargé ici avec 14 séries d&#x27;un match simulé."><img src="img/footdb.jpg" alt="Chargé ici avec 14 séries d&#x27;un match simulé." loading="lazy" width="1440" height="1000"></button></div>
-        <p class="foot cap">Chargé ici avec 14 séries d&#x27;un match simulé.</p>
-      </div>
+  <article class="mini" id="p-pictionary" data-k="pictionary" style="--c:#ffc845">
+    <button class="thumb" data-z data-cap="Une partie : le modèle reconnaît « clock » en 5,3 secondes."><img src="img/pictionary-partie.jpg" alt="Une partie : le modèle reconnaît « clock » en 5,3 secondes." loading="lazy" width="1180" height="810"></button>
+    <h3>Pictionary ML</h3>
+    <p>Un jeu où l'ordinateur essaie de deviner ce que vous dessinez. Projet d'équipe, pour un cours de Big Data.</p><p>Là aussi, ma part dans le code est petite.</p>
+    <div class="chips"><span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">FastAPI</span><span class="chip">React</span></div>
+    <a class="repo" href="https://github.com/Willem949/pictionary-ml">Voir le code sur GitHub ↗</a>
   </article>
-  <article class="proj" id="p-pictionary" data-k="pictionary" data-t="data" style="--c:#ffd166">
-    <header class="ph"><span class="bignum">01</span><div><h2>Pictionary ML</h2><span class="hand sub">dessinez, le modèle devine</span></div></header>
-    <div class="pbody">
-      <div class="ptext"><p>Vous dessinez, <mark>le modèle devine pendant que vous dessinez</mark>. Un réseau de neurones convolutif entraîné avec PyTorch reconnaît 30 catégories de dessins, avec environ 97 % de précision en validation.</p><p>Une API FastAPI renvoie le top 5 à chaque trait ; comptes, parties et classements sont stockés dans PostgreSQL. Tout démarre avec docker-compose.</p><a class="repo" href="https://github.com/Willem949/pictionary-ml">Voir le code sur GitHub ↗</a></div>
-      <aside class="hood"><span class="hand">Sous le capot</span><p>Projet d&#x27;équipe, Télécom Saint-Étienne.</p><div class="chips"><span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">React</span><span class="chip">Docker</span></div></aside>
-    </div>
-    <div class="big" style="--c:#ffd166" data-car>
-        <div class="bighead"><span class="hand">Regardez une partie →</span><div class="pills"><button class="pill" data-i="0" aria-pressed="true">Une partie</button><button class="pill" data-i="1" aria-pressed="false">L&#x27;entraînement</button></div></div>
-        <div class="stage" style="aspect-ratio:1180/810"><button class="slide on" data-z data-cap="Une vraie partie : le modèle reconnaît « clock » en 5,3 secondes."><img src="img/pictionary-partie.jpg" alt="Une vraie partie : le modèle reconnaît « clock » en 5,3 secondes." loading="lazy" width="1180" height="810"></button><button class="slide" data-z data-cap="Précision et perte, entraînement et validation, sur 40 époques."><img src="img/pictionary-entrainement.jpg" alt="Précision et perte, entraînement et validation, sur 40 époques." loading="lazy" width="1200" height="400"></button></div>
-        <p class="foot cap">Une vraie partie : le modèle reconnaît « clock » en 5,3 secondes.</p>
-      </div>
-  </article></div>
-  <p class="also">Aussi : <a href="https://github.com/Willem949/hand-slice-3d">un jeu 3D en C++</a> piloté à la main devant la webcam (Qt, OpenCV, OpenGL, architecture MVC).</p>
+</div>
+  <div class="wrap"><p class="also">Aussi : <a href="https://github.com/Willem949/hand-slice-3d">un jeu 3D en C++</a> piloté à la main devant la webcam (Qt, OpenCV, OpenGL, architecture MVC).</p>
 </div></section>
 
-<section id="sites"><div class="wrap">
-  <div class="sh"><span class="hand">à côté du back-end</span><h2>Sites vitrines</h2><p style="max-width:62ch;margin:14px 0 0;color:var(--mute)">Trois sites de démonstration pour des commerces fictifs de Colombes. HTML, CSS et JavaScript sans framework, pensés d'abord pour le téléphone.</p></div>
-  <ul class="sites" role="list">
-    <li class="site" style="--c:#e3c37c"><img src="img/site-studio-fade.jpg" alt="Page d’accueil du site Studio Fade" loading="lazy" width="1200" height="750"><div><h3>Studio Fade</h3><p>Barber shop. Tarifs, équipe, galerie, et un formulaire qui prépare le SMS de rendez-vous.</p><span class="go"><a class="repo" href="https://willem949.github.io/studio-fade/" aria-label="Voir le site Studio Fade">Voir le site ↗</a><a class="repo" href="https://github.com/Willem949/studio-fade" aria-label="Code de Studio Fade sur GitHub">Code ↗</a></span></div></li>
-    <li class="site" style="--c:#ffb199"><img src="img/site-chez-nour.jpg" alt="Page d’accueil du site Chez Nour" loading="lazy" width="1200" height="750"><div><h3>Chez Nour</h3><p>Restaurant méditerranéen. Carte, horaires en direct et demande de réservation par SMS ou e-mail.</p><span class="go"><a class="repo" href="https://willem949.github.io/chez-nour/" aria-label="Voir le site Chez Nour">Voir le site ↗</a><a class="repo" href="https://github.com/Willem949/chez-nour" aria-label="Code de Chez Nour sur GitHub">Code ↗</a></span></div></li>
-    <li class="site" style="--c:#b9d8c2"><img src="img/site-atelier-du-coin.jpg" alt="Page d’accueil du site L’Atelier du Coin" loading="lazy" width="1200" height="750"><div><h3>L’Atelier du Coin</h3><p>Boutique de créateurs. Catalogue, réservation en ligne et retrait sur place.</p><span class="go"><a class="repo" href="https://willem949.github.io/atelier-du-coin/" aria-label="Voir le site L’Atelier du Coin">Voir le site ↗</a><a class="repo" href="https://github.com/Willem949/atelier-du-coin" aria-label="Code de L’Atelier du Coin sur GitHub">Code ↗</a></span></div></li>
-  </ul>
+<section id="parcours"><div class="wrap">
+  <div class="sh"><h2>Parcours</h2></div>
+  <ol class="tl"><li><time>2020 → 2022</time><div><h3>Classe préparatoire PTSI</h3><u>Lycée Vaucanson</u>, Grenoble</div><p>Physique, technologie et sciences de l&#x27;ingénieur.</p></li><li><time>2023</time><div><h3>Stage opérationnel</h3><u>KPIMMO</u>, Grenoble</div><p>Maquettes de site web, études de marché et analyse concurrentielle.</p></li><li><time>2025</time><div><h3>Stage développement web</h3><u>CICAPE</u>, Tunisie</div><p>Module CRM sous Odoo et intégration d&#x27;API gouvernementales pour automatiser la prospection d&#x27;entreprises.</p></li><li><time>2022 → 2026</time><div><h3>Diplôme d&#x27;ingénieur</h3><u>Télécom Saint-Étienne</u>, Saint-Étienne</div><p>Majeure Informatique, mineure Réseau, option Big Data.</p></li><li><time>2026</time><div><h3>Stage développement Java</h3><u>Sopra Steria Real Estate Software</u>, Lyon</div><p>API et fonctionnalités back-end Java testées avec Bruno. Traitements batch qui automatisent des flux de données métiers. Maintenance d&#x27;applications Struts, Uniface et Java en équipe Agile. <a href="#stage">Voir mes missions</a></p></li><li><time>2026</time><div><h3>Ingénieur de développement Java</h3><u>Aubay Solutec</u>, Paris</div><p>Projet Lab&#x27;Innov : API de réservation anti-survente en Java, Spring Boot, PostgreSQL et Angular, testée avec JUnit. État de l&#x27;art sur l&#x27;automatisation de la QA par l&#x27;IA, appliqué à cette API. <a href="#p-flashsale">Voir le projet</a></p></li></ol>
+  <div class="tools">
+    <div class="tool"><h3>Back-end Java</h3><p>Java, Spring Boot, API REST, JUnit, Maven, Struts, Swing</p></div>
+    <div class="tool"><h3>Données</h3><p>SQL, PostgreSQL, MySQL, Redis, Python (Pandas, NumPy), batch, séries temporelles, PyTorch</p></div>
+    <div class="tool"><h3>Outillage</h3><p>Git, Docker, GitLab CI/CD, GitHub Actions, Linux, AWS, Jira, Bruno</p></div>
+    <div class="tool"><h3>Front-end</h3><p>Angular et React (bases), TypeScript, Qt</p></div>
+  </div>
 </div></section>
 
-<section class="contact" id="contact"><div class="wrap"><div class="box">
-  <span class="hand">poste ou projet</span><h2>Me contacter</h2>
-  <p class="lead" style="margin-top:18px">Je cherche un poste de <b>data engineer</b> ou de <b>développeur Java back-end</b>. Écrivez-moi, je réponds vite.</p>
+<section class="contact" id="contact"><div class="wrap">
+  <p class="kind">Poste ou projet</p><h2>Me contacter</h2>
+  <p class="lead">Je cherche un poste de <b>data engineer</b> ou de <b>développeur Java back-end</b>. Écrivez-moi, je réponds vite.</p>
   <div class="links">
-    <a class="btn" href="mailto:willemkraiem@gmail.com">✉ willemkraiem@gmail.com</a>
+    <a class="btn" href="mailto:willemkraiem@gmail.com">willemkraiem@gmail.com</a>
     <button class="btn" id="cp"><span>copier l'adresse</span></button>
     <a class="btn" href="https://www.linkedin.com/in/willem-kraiem">LinkedIn ↗</a>
     <a class="btn" href="https://github.com/Willem949">GitHub ↗</a>
   </div>
   <p class="langs">Français (natif) · anglais professionnel · arabe (lecture et écriture). En dehors du code : football, tennis, basket, natation, et jeux de société (Cyclades, 7 Wonders, Codenames).</p>
-</div></div></section>
+</div></section>
 <footer><div class="wrap">Willem Kraiem · 2026</div></footer>
 
 <dialog id="zoom"><button class="x" id="zx" aria-label="Fermer">×</button><img id="zi" alt=""><p id="zc"></p></dialog>
@@ -309,8 +534,8 @@ dialog .x{position:fixed;top:14px;right:14px;width:46px;height:46px;border-radiu
 {
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const P={"java": {"role": "développeur Java back-end", "order": ["flashsale", "comic", "ecopulse", "monitoring", "footdb", "pictionary"], "focus": "Deux expériences récentes en back-end Java (Aubay, Sopra Steria) et un projet perso sur la concurrence en Spring Boot : API REST, tests, verrous PostgreSQL, Redis, mesures de charge."}, "data": {"role": "data engineer", "order": ["pictionary", "footdb", "ecopulse", "flashsale", "monitoring", "comic"], "focus": "Collecte planifiée de données ouvertes, base de séries temporelles écrite de zéro, modèle PyTorch servi par une API, traitements batch de flux métiers chez Sopra Steria."}};
-const cards=$('cards'),plist=$('plist');
+const P={"java": {"role": "développeur Java back-end", "order": ["flashsale", "comic", "ecopulse", "monitoring", "footdb", "pictionary"], "focus": "Pour du back-end Java, commencez par Flash Sale, puis Comic World. Les trois derniers sont des projets d'équipe, en plus court."}, "data": {"role": "data engineer", "order": ["ecopulse", "flashsale", "comic", "monitoring", "footdb", "pictionary"], "focus": "Côté data, commencez par EcoPulse : collecte toutes les heures, historique dans PostgreSQL, API. Chez Sopra Steria, j'ai aussi travaillé sur des traitements batch. Les trois derniers sont des projets d'équipe, en plus court."}};
+const cards=$('cards');
 let cur=null;
 const pad=n=>String(n).padStart(2,'0');
 function flip(container,apply){
@@ -319,78 +544,215 @@ function flip(container,apply){
  if(reduce||cur===null)return;
  items.forEach(el=>{const a=before.get(el),b=el.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;if(Math.abs(dx)+Math.abs(dy)>1)el.animate([{translate:`${dx}px ${dy}px`},{translate:'0 0'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'})});
 }
+/* ribbons: tangled at the left edge, one straight lane per project on the right */
+const svg=$('ribbons'),NS='http://www.w3.org/2000/svg',rib={};
+[...cards.children].forEach(a=>{
+ const c=a.style.getPropertyValue('--c');
+ rib[a.dataset.k]=['var(--bg)',c,''].map(s=>{const p=document.createElementNS(NS,'path');if(s)p.style.stroke=s;else p.setAttribute('class','req');svg.appendChild(p);return p});
+});
+/* each ribbon eases to its lane, bends away from the pointer, and carries moving requests */
+const flow=$('flow'),ks=Object.keys(rib),st={};
+ks.forEach(k=>st[k]={y0:0,y1:0,t0:0,t1:0,off:0,v:18});
+let lanesNow=[],from=[4,2,6,0,5,1,3],W=0,H=0,end=0,L=0,hot=null,shown=true,raf=0,last=0,kick=0;
+const mouse={x:0,y:0,on:0,a:0};
+function measure(){
+ W=svg.clientWidth;H=svg.clientHeight;L=H/ks.length;end=cards.offsetLeft-(W<700?16:24);
+ ks.forEach(k=>{rib[k][0].style.strokeWidth=L+5;rib[k][1].style.strokeWidth=L-5});
+}
+function aim(snap){
+ const small=W<700;
+ lanesNow.forEach((k,i)=>{const s=st[k],f=small?((i^1)<ks.length?i^1:i):from[i];s.t0=(f+.5)*L;s.t1=(i+.5)*L;if(snap){s.y0=s.t0;s.y1=s.t1}});
+}
+function draw(t){
+ const N=36;
+ ks.forEach((k,n)=>{
+  const s=st[k];let d=`M-40 ${s.y0.toFixed(1)}`;
+  for(let i=0;i<=N;i++){
+   const u=i/N,q=1-u,x=1.5*q*q*u*end+1.5*q*u*u*end+u*u*u*end,e=u*u*(3-2*u);
+   let y=s.y0+(s.y1-s.y0)*e;
+   const fade=Math.min(1,(end-x)/90)*Math.min(1,(x+30)/90);
+   if(!reduce)y+=Math.sin(x/95+t/900+n*1.3)*L*.07*fade;
+   if(mouse.a>.01){const dx=(x-mouse.x)/120,dy=(y-mouse.y)/(L*1.6);y+=Math.max(-1,Math.min(1,(y-mouse.y)/(L*.6)))*L*.75*mouse.a*Math.exp(-dx*dx-dy*dy)*fade}
+   d+=`L${x.toFixed(1)} ${y.toFixed(1)}`;
+  }
+  const full=d+`L${W+40} ${s.y1.toFixed(1)}`;
+  rib[k][0].setAttribute('d',full);rib[k][1].setAttribute('d',full);rib[k][2].setAttribute('d',d);
+  rib[k][2].style.strokeDashoffset=-s.off;
+ });
+}
+function tick(t){
+ const dt=Math.min(.05,(t-last)/1000||.016),g=1-Math.exp(-dt*7);last=t;
+ mouse.a+=(mouse.on-mouse.a)*g;kick*=Math.exp(-dt*3);
+ ks.forEach(k=>{const s=st[k];s.y0+=(s.t0-s.y0)*g;s.y1+=(s.t1-s.y1)*g;s.v+=((hot===k?150:18)+kick-s.v)*g;s.off=(s.off+s.v*dt)%2610});
+ draw(t);raf=shown?requestAnimationFrame(tick):0;
+}
+function ribbons(order){const first=!lanesNow.length;lanesNow=order;if(!W)measure();aim(first||reduce);if(first||reduce)draw(0)}
+const ribRO=new ResizeObserver(()=>{measure();aim(true);draw(last)});
+if(!reduce){
+ new IntersectionObserver(es=>{shown=es[es.length-1].isIntersecting;if(shown&&!raf){last=performance.now();raf=requestAnimationFrame(tick)}}).observe(flow);
+ flow.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=svg.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.on=mouse.x<end?1:0});
+ flow.addEventListener('pointerleave',()=>{mouse.on=0});
+ cards.addEventListener('pointerover',e=>{const a=e.target.closest('.lane');hot=a?a.dataset.k:null});
+ cards.addEventListener('pointerleave',()=>{hot=null});
+ addEventListener('scroll',()=>{kick=Math.min(260,kick+14)},{passive:true});
+}
+svg.addEventListener('click',()=>{
+ if(W<700)return;
+ const old=from.join();do{from=from.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1])}while(from.join()===old);
+ aim(reduce);if(reduce)draw(0);else kick=260;
+});
 function setProfile(k,push){
- if(!P[k])k='java';const p=P[k];
+ if(!P[k])k='java';const p=P[k];if(cur!==null)document.documentElement.classList.remove('js');
  $('w-java').setAttribute('aria-pressed',k==='java');$('w-data').setAttribute('aria-pressed',k==='data');
  $('focus').textContent=p.focus;
  flip(cards,()=>p.order.forEach(id=>cards.appendChild(cards.querySelector(`[data-k="${id}"]`))));
- p.order.forEach(id=>plist.appendChild(plist.querySelector(`[data-k="${id}"]`)));
- p.order.forEach((id,i)=>{cards.querySelector(`[data-k="${id}"] .num`).textContent=pad(i+1);plist.querySelector(`[data-k="${id}"] .bignum`).textContent=pad(i+1)});
- [...cards.children].forEach(c=>c.classList.toggle('dim',!plist.querySelector(`[data-k="${c.dataset.k}"]`).dataset.t.split(' ').includes(k)));
+ p.order.forEach(id=>{const el=$('p-'+id);el.parentNode.appendChild(el)});
+ ribbons(["sopra",...p.order]);[...cards.children].forEach((a,i)=>a.style.setProperty('--i',i));
  cur=k;
  if(push&&history.replaceState)history.replaceState(null,'','#'+k);
 }
 $('w-java').onclick=()=>setProfile('java',true);
 $('w-data').onclick=()=>setProfile('data',true);
 const h0=location.hash.slice(1);setProfile(P[h0]?h0:'java',false);
+ribRO.observe(svg);
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(P[k])setProfile(k,false)});
-cards.addEventListener('click',e=>{const a=e.target.closest('.card');if(!a)return;const t=$(a.getAttribute('href').slice(1));setTimeout(()=>{t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')},reduce?0:500)});
 
 /* screenshot tabs */
 document.querySelectorAll('[data-car]').forEach(c=>{
- const slides=[...c.querySelectorAll('.slide')],tabs=[...c.querySelectorAll('.pill')],cap=c.querySelector('.cap');
- tabs.forEach((t,i)=>t.onclick=()=>{slides.forEach((s,j)=>s.classList.toggle('on',j===i));tabs.forEach((x,j)=>x.setAttribute('aria-pressed',j===i));cap.textContent=slides[i].dataset.cap});
+ const slides=[...c.querySelectorAll('.slide')],tabs=[...c.querySelectorAll('.pill')],cap=c.querySelector('.cap'),demo=c.querySelector('.demo'),stage=c.querySelector('.stage');
+ tabs.forEach(t=>t.onclick=()=>{const i=+t.dataset.i;if(demo){demo.hidden=i>=0;stage.hidden=i<0}slides.forEach((s,j)=>s.classList.toggle('on',j===i));tabs.forEach(x=>x.setAttribute('aria-pressed',x===t));cap.textContent=(i<0?demo:slides[i]).dataset.cap});
 });
 
-/* Flash Sale simulator: numbers from the repo README */
-const S={
- naive:{n:'Naïve (lire, vérifier, écrire)',acc:1000,p99:144,note:"Toutes les transactions lisent le même stock et s'écrasent : 1 000 réservations acceptées pour 500 places. Sous Gatling, la survente va de 280 à 8 528 places."},
- atomic:{n:'UPDATE atomique conditionnel',acc:500,p99:6,note:"Une seule requête « … WHERE available_seats > 0 ». Une fois tout vendu, elle ne prend aucun verrou : la stratégie la plus rapide."},
- pess:{n:'Verrou pessimiste (FOR UPDATE)',acc:500,p99:30,note:"La lecture verrouille la ligne et les autres attendent leur tour, même quand c'est déjà complet."},
- opt:{n:'Verrou optimiste (@Version)',acc:500,p99:422,note:"L'écriture échoue si la version a changé, et on réessaie : correct, mais avec une longue traîne de conflits."},
- check:{n:'Contrainte CHECK',acc:500,p99:525,note:"Postgres refuse le stock négatif. Un filet de sécurité plutôt qu'une stratégie : chaque refus coûte une exception et un rollback."}
-};
-const seats=$('seats');
-if(seats){
- const N=1000;seats.innerHTML=Array.from({length:N},(_,i)=>`<i class="${i<500?'stock':''}"></i>`).join('');
- const cells=[...seats.children];
- const order=[...Array(N).keys()];
- const bench=$('bench');const mx=525;
- bench.innerHTML=Object.entries(S).map(([k,s])=>k==='naive'?`<div class="brow bad" data-s="${k}"><span>${s.n}</span><div class="t"><i style="width:0" data-w="0"></i></div><b>survente</b></div>`:`<div class="brow${k==='atomic'?' best':''}" data-s="${k}"><span>${s.n}</span><div class="t"><i data-w="${Math.max(1.5,s.p99/mx*100).toFixed(1)}"></i></div><b>${s.p99} ms</b></div>`).join('');
- let timer=null;
- const count=(el,to)=>{if(reduce){el.textContent=to.toLocaleString('fr-FR');return}const t0=performance.now(),from=0;const step=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(from+(to-from)*k).toLocaleString('fr-FR');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
- function run(k){
-  const s=S[k];clearInterval(timer);
-  document.querySelectorAll('#strats .pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));
-  bench.querySelectorAll('.brow').forEach(r=>r.classList.toggle('sel',r.dataset.s===k));
-  cells.forEach((c,i)=>c.className=i<500?'stock':'');
-  $('r-note').textContent=s.note;$('r-p99').textContent=s.p99+' ms';
-  const over=Math.max(0,s.acc-500);
-  $('r-over').classList.toggle('bad',over>0);
-  count($('r-acc'),s.acc);count($('r-over'),over);
-  const paint=i=>{const c=cells[i];c.className=i<500?'ok':(over>0?'bad':'no')};
-  if(reduce){for(let i=0;i<N;i++)paint(i);return}
-  let i=0;timer=setInterval(()=>{for(let j=0;j<40&&i<N;j++,i++)paint(i);if(i>=N)clearInterval(timer)},16);
- }
- document.querySelectorAll('#strats .pill').forEach(b=>b.onclick=()=>run(b.dataset.s));
- bench.addEventListener('click',e=>{const r=e.target.closest('.brow');if(r)run(r.dataset.s)});
- const showBars=()=>bench.querySelectorAll('.t i').forEach((b,n)=>setTimeout(()=>b.style.width=b.dataset.w+'%',reduce?0:n*120));
- if('IntersectionObserver' in window){const sio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){run('naive');showBars();sio.disconnect()}},{threshold:.3});sio.observe(seats)}else{run('naive');showBars()}
+/* internship: one window per mission */
+{
+ const wins=[...document.querySelectorAll('.win')],mis=[...document.querySelectorAll('.mis')],bars=[...document.querySelectorAll('.bars i')];
+ let at=0,tm=[];
+ const show=n=>{at=n;wins.forEach((w,i)=>w.setAttribute('aria-pressed',i===n));mis.forEach((m,i)=>m.hidden=i!==n);bars.forEach((b,i)=>b.classList.toggle('on',i===n));$('m-next').textContent=n===mis.length-1?'Revenir à la première':'Mission suivante'};
+ wins.forEach((w,i)=>w.onclick=()=>{show(i);if(innerWidth<=1000)$('pane').scrollIntoView({block:'start'})});
+ $('m-next').onclick=()=>show((at+1)%mis.length);
+ $('todo-b').onclick=()=>{const on=$('todo').classList.toggle('on');$('todo-b').setAttribute('aria-pressed',on)};
+ const st=[...document.querySelectorAll('.steps li')],out=$('api-out');
+ const send=ok=>{
+  tm.forEach(clearTimeout);tm=[];st.forEach(s=>s.className='');out.textContent='POST …';
+  const seq=ok?['ok','ok','ok','ok']:['ok','ko'],gap=reduce?0:330;
+  seq.forEach((c,i)=>tm.push(setTimeout(()=>{st[i].className=c},gap*(i+1))));
+  tm.push(setTimeout(()=>{out.textContent=ok?'201\nAssurance ajoutée':'422\nLa date de fin est avant la date de début'},gap*(seq.length+.6)));
+ };
+ document.querySelectorAll('[data-api]').forEach(b=>b.onclick=()=>send(b.dataset.api==='ok'));
+ show(0);send(true);
 }
 
-/* reveal + scrollspy + progress */
-if('IntersectionObserver' in window){
- if(!reduce){
-  const els=[...document.querySelectorAll('.proj,.tl li,.tool,.sh,.big')].filter(el=>el.getBoundingClientRect().top>innerHeight);
-  els.forEach(el=>el.classList.add('rv'));
-  const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -30px 0px'});
-  els.forEach(el=>rio.observe(el));
+/* Flash Sale: the repo's concurrency test, 1 000 attempts on 500 seats, naive code next to the fixed one */
+{
+ const N=1000,fill=id=>{$(id).innerHTML='<i></i>'.repeat(N);return [...$(id).children]},A=fill('g-bad'),B=fill('g-ok'),fr=n=>n.toLocaleString('fr-FR');
+ let raf2=0;
+ const upto=(a,b)=>{for(let i=a;i<b;i++){A[i].className=i<500?'ok':'bad';B[i].className=i<500?'ok':'no'}$('n-bad').textContent=fr(b);$('n-ok').textContent=fr(Math.min(500,b))};
+ const run=()=>{
+  cancelAnimationFrame(raf2);if(reduce){upto(0,N);return}
+  A.forEach(c=>c.className='');B.forEach(c=>c.className='');
+  let done=0;const t0=performance.now();
+  const step=t=>{const n=Math.min(N,Math.max(done,Math.round((t-t0)/2200*N)));upto(done,n);done=n;if(n<N)raf2=requestAnimationFrame(step)};
+  raf2=requestAnimationFrame(step);
+ };
+ $('again').onclick=run;
+ if(reduce||!('IntersectionObserver' in window))upto(0,N);
+ else{const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){run();o.disconnect()}},{threshold:.4});o.observe($('g-bad'))}
+}
+/* mutation testing in one click */
+$('m-go').onclick=()=>{
+ const on=$('mut').classList.toggle('bug');
+ $('m-go').setAttribute('aria-pressed',on);$('m-go').textContent=on?'Retirer le bug':'Glisser un bug';$('m-op').textContent=on?'>=':'>';
+ $('t-b').classList.toggle('ko',on);$('t-b').querySelector('strong').textContent=on?'Test en échec':'Test réussi';
+ $('m-note').textContent=on?"Le premier test passe toujours : il exécute le code sans rien vérifier. Le second échoue, donc il a trouvé le bug.":'Deux tests, même couverture. Glissez un bug pour voir lequel sert à quelque chose.';
+};
+/* Comic World search: same flow as the Swing app, on a small embedded cast */
+{
+ const M='Marvel',D='DC Comics',C=[
+ ['Spider-Man','Peter Parker',M,'Stan Lee, Steve Ditko','Amazing Fantasy #15 (1962)',"Force, agilité, adhérence aux murs, sens d'araignée",'#d61f2c','#1d3f94'],
+ ['Batman','Bruce Wayne',D,'Bob Kane, Bill Finger','Detective Comics #27 (1939)','Aucun : entraînement, déduction et gadgets','#3b4250','#f6cf2f'],
+ ['Wonder Woman','Diana Prince',D,'William Moulton Marston, H. G. Peter','All Star Comics #8 (1941)','Force, vitesse, vol, lasso de vérité','#b9172c','#f2c12e'],
+ ['Astérix','',"Dargaud",'René Goscinny, Albert Uderzo','Pilote n° 1 (1959)','Force surhumaine grâce à la potion magique','#f4c430','#c9281e'],
+ ['Superman','Clark Kent',D,'Jerry Siegel, Joe Shuster','Action Comics #1 (1938)','Force, vol, vision thermique, invulnérabilité','#1f57b8','#e02b2b'],
+ ['Hellboy','Anung Un Rama','Dark Horse','Mike Mignola','San Diego Comic-Con Comics #2 (1993)','Force, endurance, main droite en pierre','#7d1a14','#e8a33d'],
+ ['Spider-Man','Miles Morales',M,'Brian Michael Bendis, Sara Pichelli','Ultimate Fallout #4 (2011)','Force, agilité, camouflage, décharge venimeuse','#17171c','#e0222f'],
+ ['Spider-Woman','Jessica Drew',M,'Archie Goodwin, Marie Severin','Marvel Spotlight #32 (1977)','Force, adhérence aux murs, décharges bioélectriques','#c4202b','#f3cf3a'],
+ ['Iron Man','Tony Stark',M,'Stan Lee, Larry Lieber, Don Heck, Jack Kirby','Tales of Suspense #39 (1963)','Aucun : une armure qui vole et qui tire','#a5151f','#f0b92b'],
+ ['Hulk','Bruce Banner',M,'Stan Lee, Jack Kirby','The Incredible Hulk #1 (1962)','Force qui augmente avec la colère, régénération','#3f8f3a','#5b3a86'],
+ ['Captain America','Steve Rogers',M,'Joe Simon, Jack Kirby','Captain America Comics #1 (1941)','Corps au sommet des capacités humaines, bouclier','#1e4c9a','#f5f5f0'],
+ ['Thor','Thor Odinson',M,'Stan Lee, Larry Lieber, Jack Kirby','Journey into Mystery #83 (1962)','Foudre, force, vol grâce à son marteau','#2c3e63','#f2d16b'],
+ ['Wolverine','Logan',M,'Len Wein, Roy Thomas, John Romita Sr.','The Incredible Hulk #180 (1974)','Régénération, griffes, sens très développés','#f0c419','#22406f'],
+ ['Deadpool','Wade Wilson',M,'Rob Liefeld, Fabian Nicieza','New Mutants #98 (1991)','Régénération','#c2141f','#1a1a1a'],
+ ['Daredevil','Matt Murdock',M,'Stan Lee, Bill Everett','Daredevil #1 (1964)','Aveugle, il perçoit tout grâce à ses autres sens','#8f0f18','#e23b3b'],
+ ['Black Panther',"T'Challa",M,'Stan Lee, Jack Kirby','Fantastic Four #52 (1966)','Force, vitesse et sens accrus, costume en vibranium','#1c1b29','#9a7fd1'],
+ ['Black Widow','Natasha Romanoff',M,'Stan Lee, Don Rico, Don Heck','Tales of Suspense #52 (1964)','Aucun à ses débuts : espionne et combattante','#1b1b1f','#d42a35'],
+ ['Joker','',D,'Bob Kane, Bill Finger, Jerry Robinson','Batman #1 (1940)','Aucun','#5a2d82','#7ac143'],
+ ['Catwoman','Selina Kyle',D,'Bob Kane, Bill Finger','Batman #1 (1940)','Aucun : agilité et cambriole','#2a2140','#b58be0'],
+ ['Batgirl','Barbara Gordon',D,'Gardner Fox, Carmine Infantino','Detective Comics #359 (1967)','Aucun : enquête et arts martiaux','#4a3a78','#f4cb2c'],
+ ['Flash','Barry Allen',D,'Robert Kanigher, John Broome, Carmine Infantino','Showcase #4 (1956)','Vitesse surhumaine','#cf1b22','#f8d21c'],
+ ['Spawn','Al Simmons','Image Comics','Todd McFarlane','Spawn #1 (1992)','Magie, régénération, cape vivante','#15151a','#57b947'],
+ ['Obélix','','Dargaud','René Goscinny, Albert Uderzo','Pilote n° 1 (1959)','Force permanente : il est tombé dans la potion petit','#2f7fc2','#f5f5f0'],
+ ['Tintin','','Casterman','Hergé','Le Petit Vingtième (1929)','Aucun : reporter','#3f94c9','#f0a53a'],
+ ['Lucky Luke','','Dupuis','Morris','Almanach Spirou 1947 (1946)','Tire plus vite que son ombre','#f2cf2c','#1f2b3a'],
+ ['Gaston Lagaffe','','Dupuis','André Franquin','Spirou n° 985 (1957)','Aucun, hélas pour le bureau','#4c9a4a','#f2912e'],
+ ['Grand Schtroumpf','','Dupuis','Peyo','Spirou n° 1071 (1958)','Magie et potions','#3d8fd6','#d8232a']
+ ].map(([n,v,p,c,f,w,a,b])=>({n,v,p,c,f,w,a,b}));
+ const V=$('cw-view'),Q=$('cw-q'),back=$('cw-back'),cnt=$('cw-count'),PER=6;
+ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+ const pic=h=>{const s=el('span','cw-pic'),i=el('i','',h.n.split(/[ -]/).map(w=>w[0]).join('').slice(0,2)),l=parseInt(h.b.slice(1,3),16)*.3+parseInt(h.b.slice(3,5),16)*.59+parseInt(h.b.slice(5),16)*.11;s.style.cssText=`--a:${h.a};--b:${h.b};--t:${l>135?'#1a1a1a':'#fff'}`;s.setAttribute('aria-hidden','true');s.appendChild(i);return s};
+ let list=C,page=0,wait=0;
+ const plural=n=>n+(n>1?' personnages':' personnage');
+ function mosaic(){
+  V.replaceChildren();back.disabled=list===C;cnt.textContent=plural(list.length);
+  const g=el('div','cw-grid');
+  list.slice(page*PER,page*PER+PER).forEach(h=>{const b=el('button','cw-tile');b.type='button';const s=el('span');s.append(el('b','',h.n),h.v||h.p);b.append(pic(h),s);b.onclick=()=>card(h);g.appendChild(b)});
+  V.appendChild(g);
+  if(list.length>PER){const p=el('div','cw-pages'),a=el('button','','Précédent'),z=el('button','','Suivant');a.type=z.type='button';a.disabled=!page;z.disabled=(page+1)*PER>=list.length;a.onclick=()=>{page--;mosaic()};z.onclick=()=>{page++;mosaic()};p.append(a,z);V.appendChild(p)}
  }
+ function card(h){
+  V.replaceChildren();back.disabled=false;cnt.textContent='Comic World';
+  const w=el('div','cw-card'),l=el('div'),d=el('dl');
+  l.append(el('h5','','Description du personnage'),pic(h),el('p','nm',h.n));
+  [['Vrai nom',h.v],['Éditeur',h.p],['Créateurs',h.c],['Première apparition',h.f],['Pouvoirs',h.w]].forEach(([k,v])=>{if(!v)return;const r=el('div');r.append(el('dt','',k),el('dd','',v));d.appendChild(r)});
+  w.append(l,d);V.appendChild(w);w.animate&&!reduce&&w.animate([{opacity:0,transform:'translateX(24px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});
+  back.onclick=()=>{mosaic();back.onclick=home};
+ }
+ function home(){list=C;page=0;Q.value='';mosaic()}
+ function search(q){
+  const k=norm(q);clearTimeout(wait);back.onclick=home;
+  if(!k){home();return}
+  V.replaceChildren(el('p','cw-msg','Recherche des personnages en cours...'));cnt.textContent='';
+  wait=setTimeout(()=>{
+   list=C.filter(h=>norm(h.n).includes(k)||norm(h.v).includes(k)||(k==='marvel'&&h.p===M)||(k==='dc'&&h.p===D));page=0;
+   if(list.length)mosaic();
+   else{V.replaceChildren(el('p','cw-msg','Aucun résultat trouvé pour : '+q+'. Cette démo ne connaît que '+C.length+' personnages.'));cnt.textContent='0 personnage';back.disabled=false}
+  },reduce?0:420);
+ }
+ $('cw-form').onsubmit=e=>{e.preventDefault();search(Q.value.trim())};
+ document.querySelectorAll('.cw-try button').forEach(b=>b.onclick=()=>{Q.value=b.dataset.q;search(b.dataset.q)});
+ back.onclick=home;mosaic();
+}
+
+/* entrances, tilt */
+if(!reduce&&'IntersectionObserver' in window){
+ const els=[...document.querySelectorAll('.sh>*,.logo,.bld,.pane,.rankh>*,.rank li>.t,.etat>*,.tl li,.tool,.ph>*,.pbody>*,.big,.team h2,.mini>*,.also,.contact .wrap>*')].filter(el=>el.getBoundingClientRect().top>innerHeight);
+ els.forEach(el=>{el.classList.add('rv');if(el.matches('.tool,.pbody>*,.mini>*,.contact .wrap>*'))el.style.setProperty('--d',[...el.parentNode.children].indexOf(el)+(el.parentNode.matches('.mini')?[...el.parentNode.parentNode.children].indexOf(el.parentNode)*1.5:0))});
+ const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ els.forEach(el=>rio.observe(el));
+ if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.stage,.thumb').forEach(el=>{
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(1100px) rotateX(${(-y*5).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg)`});
+  el.addEventListener('pointerleave',()=>{el.style.transform=''});
+ });
+}
+/* scrollspy + progress */
+if('IntersectionObserver' in window){
  const links=[...document.querySelectorAll('nav a.l')];
  const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('cur',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
- ['parcours','projets','contact'].forEach(id=>spy.observe($(id)));
+ ['stage','parcours','projets','contact'].forEach(id=>spy.observe($(id)));
 }
-const prog=$('prog');const onScroll=()=>{const m=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${m>0?scrollY/m:0})`};
+const prog=$('prog');
+if('IntersectionObserver' in window){const pio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)prog.style.background=e.target.matches('.proj,.stagesec')?'#fff':'#ff7d55'}),{rootMargin:'-2% 0px -97% 0px'});document.querySelectorAll('.proj,.stagesec,.hero,#parcours,.contact').forEach(el=>pio.observe(el))}
+const onScroll=()=>{const m=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${m>0?scrollY/m:0})`};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* zoom */
