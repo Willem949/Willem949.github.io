@@ -126,6 +126,13 @@ section{padding:clamp(56px,8vw,110px) 0 0}
 .brow.best .t i{background:#22a565}
 .brow b{text-align:right;font:600 13px "JetBrains Mono",monospace;white-space:nowrap}
 .brow.bad b{color:#e5484d}
+.sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.site{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:14px;box-shadow:var(--sh);overflow:hidden}
+.site img{width:100%;height:auto;border-bottom:1px solid var(--line)}
+.site div{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:18px 20px 20px;flex:1}
+.site h3{font-size:21px;letter-spacing:-.02em}
+.site p{font-size:15px;color:var(--mute);margin:0 0 auto}
+.site .go{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:15px}
 .also{margin-top:70px;font-size:16px}
 .also a{font-weight:600;color:var(--blue)}
 .contact{padding-bottom:40px}
@@ -149,7 +156,7 @@ dialog .x{position:fixed;top:14px;right:14px;width:46px;height:46px;border-radiu
 .proj.flash .bignum{animation:pop .8s ease}
 @keyframes pop{30%{transform:scale(1.15) rotate(-6deg)}60%{transform:scale(.97)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.status i{animation:none}.rv{opacity:1;transform:none;transition:none}.card,.slide,.brow .t i,.btn,.pill{transition:none}.proj.flash .bignum{animation:none}}
-@media(max-width:900px){.pbody,.sim{grid-template-columns:minmax(0,1fr)}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.pbody,.sim{grid-template-columns:minmax(0,1fr)}.sites{grid-template-columns:minmax(0,1fr);max-width:560px}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){nav .wrap{gap:4px 14px;min-height:56px}.me{font-size:16px}nav a.l{font-size:14px}.status{margin:0 0 12px;display:flex;width:fit-content;max-width:100%;white-space:normal;line-height:1.35}.cards{gap:12px}.card{padding:18px 14px 14px;min-height:130px}.card b{font-size:17px}.card span:last-child{font-size:13.5px}.tools{grid-template-columns:minmax(0,1fr)}.big{border-radius:16px}.seats{grid-template-columns:repeat(25,minmax(0,1fr));padding:8px}.brow{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4em}.readout .ro strong{font-size:23px}.contact .box{border-radius:18px}}
 </style>
 </head>
@@ -273,6 +280,15 @@ dialog .x{position:fixed;top:14px;right:14px;width:46px;height:46px;border-radiu
       </div>
   </article></div>
   <p class="also">Aussi : <a href="https://github.com/Willem949/hand-slice-3d">un jeu 3D en C++</a> piloté à la main devant la webcam (Qt, OpenCV, OpenGL, architecture MVC).</p>
+</div></section>
+
+<section id="sites"><div class="wrap">
+  <div class="sh"><span class="hand">à côté du back-end</span><h2>Sites vitrines</h2><p style="max-width:62ch;margin:14px 0 0;color:var(--mute)">Trois sites de démonstration pour des commerces fictifs de Colombes. HTML, CSS et JavaScript sans framework, pensés d'abord pour le téléphone.</p></div>
+  <ul class="sites" role="list">
+    <li class="site" style="--c:#e3c37c"><img src="img/site-studio-fade.jpg" alt="Page d’accueil du site Studio Fade" loading="lazy" width="1200" height="750"><div><h3>Studio Fade</h3><p>Barber shop. Tarifs, équipe, galerie, et un formulaire qui prépare le SMS de rendez-vous.</p><span class="go"><a class="repo" href="https://willem949.github.io/studio-fade/" aria-label="Voir le site Studio Fade">Voir le site ↗</a><a class="repo" href="https://github.com/Willem949/studio-fade" aria-label="Code de Studio Fade sur GitHub">Code ↗</a></span></div></li>
+    <li class="site" style="--c:#ffb199"><img src="img/site-chez-nour.jpg" alt="Page d’accueil du site Chez Nour" loading="lazy" width="1200" height="750"><div><h3>Chez Nour</h3><p>Restaurant méditerranéen. Carte, horaires en direct et demande de réservation par SMS ou e-mail.</p><span class="go"><a class="repo" href="https://willem949.github.io/chez-nour/" aria-label="Voir le site Chez Nour">Voir le site ↗</a><a class="repo" href="https://github.com/Willem949/chez-nour" aria-label="Code de Chez Nour sur GitHub">Code ↗</a></span></div></li>
+    <li class="site" style="--c:#b9d8c2"><img src="img/site-atelier-du-coin.jpg" alt="Page d’accueil du site L’Atelier du Coin" loading="lazy" width="1200" height="750"><div><h3>L’Atelier du Coin</h3><p>Boutique de créateurs. Catalogue, réservation en ligne et retrait sur place.</p><span class="go"><a class="repo" href="https://willem949.github.io/atelier-du-coin/" aria-label="Voir le site L’Atelier du Coin">Voir le site ↗</a><a class="repo" href="https://github.com/Willem949/atelier-du-coin" aria-label="Code de L’Atelier du Coin sur GitHub">Code ↗</a></span></div></li>
+  </ul>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap"><div class="box">
