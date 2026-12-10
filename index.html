@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willem Kraiem · Portfolio</title>
+<meta name="claude:search" content="Portfolio d'un ingénieur logiciel Java orienté données, au style chaleureux : fond crème, cartes pastel inclinées à ombre décalée, annotations manuscrites. On choisit le profil recherché (développeur Java ou data engineer), ce qui réordonne les projets. Chaque projet a un grand numéro, un encadré Sous le capot et une carte interactive : vraies captures d'écran à onglets, ou simulateur de réservations concurrentes avec benchmark.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE clear and direct, an engineer showing measured work; friendly through clarity, not decoration
+   IDEA an engineering notebook on graph paper: code-comment annotations, numbered tiles, clean white panels
+   PICTURE dotted grid background, a bold headline with a blue highlight, six tiles with a colour band, then numbered project panels with real screenshots or the Flash Sale simulator
+   COLOUR cool off-white #f5f6fa with faint dot grid, ink #11162e, signal blue #2d5bff, one soft colour per project
+   TYPE Space Grotesk for titles, DM Sans for text, JetBrains Mono for annotations, chips and dates
+   LAYOUT laptop: headline across, tiles 3x2, numbered project sections; phone: one column, tiles 2 columns */
+:root{color-scheme:light;--bg:#f5f6fa;--ink:#11162e;--mute:#525a75;--paper:#fff;--blue:#2d5bff;--line:#dde1ec;--sh:0 1px 2px rgba(17,22,46,.06),0 12px 32px -14px rgba(17,22,46,.28)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg) radial-gradient(circle,#d3d8e6 1px,transparent 1.2px) 0 0/22px 22px;color:var(--ink);font:16.5px/1.65 "DM Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk","Segoe UI",system-ui,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.06;margin:0;text-wrap:balance}
+p{margin:0 0 .9em}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(4vw,16px)}
+.hand{font:600 13.5px/1.4 "JetBrains Mono",ui-monospace,monospace;color:var(--blue);letter-spacing:.01em}
+.hand::before{content:"// ";opacity:.55}
+mark{background:color-mix(in srgb,var(--blue) 14%,transparent);color:inherit;padding:0 3px;border-radius:4px;font-weight:600}
+.hero mark{background:none;color:var(--blue);padding:0}
+.proj mark{background:color-mix(in srgb,var(--c) 45%,transparent)}
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--blue);transform-origin:0 50%;transform:scaleX(0);z-index:30}
+nav{position:sticky;top:0;z-index:20;background:rgba(245,246,250,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap;min-height:62px}
+.me{display:flex;align-items:center;gap:10px;font:700 17px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto}
+.me i{width:22px;height:22px;border-radius:6px;background:var(--blue);display:grid;place-items:center;color:#fff;font:700 12px "JetBrains Mono",monospace;font-style:normal}
+nav a.l{font-weight:500;font-size:15px;text-decoration:none;padding:6px 0;color:var(--mute);border-bottom:2px solid transparent}
+nav a.l:hover,nav a.l.cur{color:var(--ink);border-color:var(--blue)}
+.hero{padding:clamp(40px,6vw,84px) 0 40px}
+.hero>.wrap>.hand{display:inline-block;margin-bottom:16px;font-size:14.5px}
+.hero h1{font-size:clamp(38px,5.6vw,68px);max-width:20ch}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);max-width:62ch;margin:22px 0;color:#2b3150}
+.status{display:inline-flex;align-items:center;gap:8px;font:600 13px "JetBrains Mono",monospace;background:#e3f7ea;color:#14663a;border:1px solid #b5e6c6;border-radius:999px;padding:4px 12px;margin-left:14px;vertical-align:1px}
+.status i{flex:none;width:8px;height:8px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 0 #1f9d55;animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 7px transparent}}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font:500 12.5px "JetBrains Mono",ui-monospace,monospace;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:3px 9px;white-space:nowrap;color:#2b3150}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:32px 0 8px}
+.who .hand{margin-right:6px}
+.btn{font:600 15px "DM Sans",sans-serif;min-height:46px;padding:0 20px;border-radius:10px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:background .15s,color .15s,transform .15s}
+.btn:hover{background:#eaeefb}
+.btn:active{transform:scale(.97)}
+.btn[aria-pressed=true]{background:var(--ink);color:#fff}
+.btn:focus-visible,.pill:focus-visible,.card:focus-visible,.repo:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:3px}
+#focus{max-width:62ch;color:var(--mute);min-height:3.3em;margin:10px 0 0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.card{position:relative;display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 20px 20px;box-shadow:var(--sh);overflow:hidden;transition:transform .25s,box-shadow .25s,opacity .3s,filter .3s;min-height:150px}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--c)}
+.card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(17,22,46,.06),0 22px 40px -16px rgba(17,22,46,.35)}
+.card .num{font:600 13px "JetBrains Mono",monospace;color:var(--mute)}
+.card b{font:700 20px/1.15 "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.card span:last-child{font-size:15px;color:var(--mute)}
+.card.dim{opacity:.5;filter:grayscale(.6)}
+section{padding:clamp(56px,8vw,110px) 0 0}
+.sh{margin-bottom:34px}
+.sh h2{font-size:clamp(36px,4.8vw,54px);margin-top:4px}
+.tl{list-style:none;margin:0;padding:0 0 0 30px;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:0 0 28px}
+.tl li::before{content:"";position:absolute;left:-30px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--c);border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--ink)}
+.tl li:last-child::before{background:var(--blue)}
+.tl time{font:600 13px "JetBrains Mono",monospace;color:var(--blue)}
+.tl h3{font-size:21px;letter-spacing:-.02em;margin:2px 0}
+.tl .org{font-weight:600;margin-bottom:6px}
+.tl u{text-decoration:none}
+.tl p{color:var(--mute);max-width:80ch;margin:0}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.tool{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.tool p{margin:6px 0 0;font-size:15px}
+.proj{padding-top:clamp(64px,9vw,120px)}
+.ph{display:flex;align-items:center;gap:18px;margin-bottom:24px}
+.bignum{flex:none;display:grid;place-items:center;width:clamp(64px,7vw,84px);aspect-ratio:1;border-radius:18px;background:var(--c);font:700 clamp(26px,3vw,34px)/1 "JetBrains Mono",monospace;color:var(--ink);box-shadow:inset 0 -4px 0 rgba(17,22,46,.12)}
+.ph h2{font-size:clamp(30px,4.2vw,48px)}
+.ph .sub{display:block;margin-top:6px}
+.pbody{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);align-items:start;margin-bottom:28px}
+.ptext{font-size:17px}
+.repo{display:inline-flex;font-weight:600;text-decoration:none;color:var(--blue);border-bottom:1.5px solid color-mix(in srgb,var(--blue) 40%,transparent)}
+.repo:hover{border-color:var(--blue)}
+.hood{border-radius:16px;padding:16px 20px 20px;background:color-mix(in srgb,var(--c) 22%,var(--paper));border:1px solid color-mix(in srgb,var(--c) 60%,var(--line))}
+.hood .hand{color:var(--ink)}
+.hood p{font-size:15px;margin:6px 0 12px}
+.big{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:clamp(16px,2.4vw,26px)}
+.bighead{display:flex;justify-content:space-between;align-items:center;gap:12px 18px;flex-wrap:wrap;margin-bottom:16px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;background:#eef0f6;padding:4px;border-radius:12px}
+.pill{font:600 14px "DM Sans",sans-serif;min-height:38px;padding:0 14px;border-radius:9px;border:0;background:transparent;color:var(--mute);cursor:pointer;transition:background .2s,color .2s}
+.pill:hover{color:var(--ink);background:rgba(255,255,255,.7)}
+.pill[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(17,22,46,.18)}
+.stage{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.slide{all:unset;position:absolute;inset:0;cursor:zoom-in;opacity:0;transform:scale(1.02);transition:opacity .45s ease,transform .6s ease;pointer-events:none}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.slide img{width:100%;height:100%;object-fit:contain}
+.foot{font-size:14px;color:var(--mute);margin:12px 0 0}
+.sim{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:22px;align-items:start}
+.seats{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:2px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fafbfd;position:relative}
+.seats i{aspect-ratio:1;border-radius:2px;background:#eceef4}
+.seats i.stock{background:#dfe3ee}
+.seats i.ok{background:#22a565}
+.seats i.bad{background:#e5484d}
+.seats i.no{background:#b8bdd0}
+.seats::after{content:"stock : 500 places | au-delà : hors stock";position:absolute;right:12px;bottom:-24px;font:500 12px "JetBrains Mono",monospace;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin-top:32px}
+.lg{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.lg.ok{background:#22a565}.lg.bad{background:#e5484d}.lg.no{background:#b8bdd0}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ro{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fafbfd}
+.ro small{display:block;font-size:12.5px;color:var(--mute);line-height:1.3}
+.ro strong{font:700 28px/1.15 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#r-over.bad{color:#e5484d}
+.note{grid-column:1/-1;font-size:15px;margin:0;min-height:4.5em}
+.bench{margin-top:26px;display:grid;gap:6px}
+.brow{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 4.4em;gap:12px;align-items:center;font-size:14px;padding:5px 8px;border-radius:8px;cursor:pointer;transition:background .25s}
+.brow:hover{background:#f2f4f9}
+.brow.sel{background:color-mix(in srgb,var(--c) 28%,white)}
+.brow .t{height:10px;border-radius:99px;background:#eceef4;overflow:hidden}
+.brow .t i{display:block;height:100%;width:0;border-radius:99px;background:var(--ink);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.brow.best .t i{background:#22a565}
+.brow b{text-align:right;font:600 13px "JetBrains Mono",monospace;white-space:nowrap}
+.brow.bad b{color:#e5484d}
+.also{margin-top:70px;font-size:16px}
+.also a{font-weight:600;color:var(--blue)}
+.contact{padding-bottom:40px}
+.contact .box{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(28px,5vw,56px)}
+.contact h2{font-size:clamp(40px,6vw,72px);margin-top:6px}
+.contact .hand{color:#9db4ff}
+.contact .lead{color:#d6dbf0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 22px}
+.links .btn{font:500 14.5px "JetBrains Mono",monospace;background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.links .btn:hover{background:rgba(255,255,255,.1)}
+.links .btn:first-child{background:#fff;color:var(--ink);border-color:#fff}
+.langs{color:#aab2d3;margin:0}
+footer{padding:26px 0 46px;font-size:14px;color:var(--mute)}
+dialog{border:0;padding:0;background:transparent;max-width:min(1400px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(17,22,46,.85)}
+dialog img{max-height:84vh;width:auto;border-radius:12px}
+dialog p{color:#fff;font-size:15px;margin:10px 0 0}
+dialog .x{position:fixed;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.proj.flash .bignum{animation:pop .8s ease}
+@keyframes pop{30%{transform:scale(1.15) rotate(-6deg)}60%{transform:scale(.97)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.status i{animation:none}.rv{opacity:1;transform:none;transition:none}.card,.slide,.brow .t i,.btn,.pill{transition:none}.proj.flash .bignum{animation:none}}
+@media(max-width:900px){.pbody,.sim{grid-template-columns:minmax(0,1fr)}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){nav .wrap{gap:4px 14px;min-height:56px}.me{font-size:16px}nav a.l{font-size:14px}.status{margin:0 0 12px;display:flex;width:fit-content;max-width:100%;white-space:normal;line-height:1.35}.cards{gap:12px}.card{padding:18px 14px 14px;min-height:130px}.card b{font-size:17px}.card span:last-child{font-size:13.5px}.tools{grid-template-columns:minmax(0,1fr)}.big{border-radius:16px}.seats{grid-template-columns:repeat(25,minmax(0,1fr));padding:8px}.brow{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4em}.readout .ro strong{font-size:23px}.contact .box{border-radius:18px}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<nav aria-label="Sections"><div class="wrap">
+  <a class="me" href="#top"><i>W</i>Willem Kraiem</a>
+  <a class="l" href="#parcours">Parcours</a>
+  <a class="l" href="#projets">Projets</a>
+  <a class="l" href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <span class="hand">Bonjour, je suis Willem Kraiem.</span><span class="status"><i></i>ouvert à un poste de data engineer ou de développeur Java</span>
+  <h1>Je construis des API et des pipelines de données <mark>qui tiennent la charge</mark>.</h1>
+  <p class="lead">Ingénieur logiciel Java, diplômé de Télécom Saint-Étienne en 2026 (option Big Data), aujourd'hui ouvert à un poste de <b>data engineer</b> ou de <b>développeur Java</b>. Deux expériences en back-end Java chez Aubay et Sopra Steria, et des projets qui vont de l'API Spring Boot au modèle PyTorch. Six d'entre eux ci-dessous, chacun avec ses vraies captures.</p>
+  <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">Docker</span><span class="chip">Git</span></div>
+  <div class="who">
+    <span class="hand">Vous recrutez plutôt un…</span>
+    <button class="btn" id="w-java" aria-pressed="true">développeur Java</button>
+    <button class="btn" id="w-data" aria-pressed="false">data engineer</button>
+  </div>
+  <p id="focus"></p>
+  <div class="cards" id="cards"><a class="card" href="#p-flashsale" data-k="flashsale" style="--c:#ff9f6b"><span class="num">01</span><b>Flash Sale</b><span>10 000 acheteurs, 500 places, zéro survente.</span></a><a class="card" href="#p-comic" data-k="comic" style="--c:#7fd3ff"><span class="num">01</span><b>Comic World</b><span>Appli de bureau Java branchée sur l&#x27;API ComicVine.</span></a><a class="card" href="#p-ecopulse" data-k="ecopulse" style="--c:#c8ec6c"><span class="num">01</span><b>EcoPulse</b><span>Air, météo et pollens croisés heure par heure.</span></a><a class="card" href="#p-monitoring" data-k="monitoring" style="--c:#8de5d6"><span class="num">01</span><b>Monitoring de serveurs</b><span>Agent Python, tableau de bord et CI/CD.</span></a><a class="card" href="#p-footdb" data-k="footdb" style="--c:#c9b6ff"><span class="num">01</span><b>FootDB</b><span>Base de séries temporelles en Go.</span></a><a class="card" href="#p-pictionary" data-k="pictionary" style="--c:#ffd166"><span class="num">01</span><b>Pictionary ML</b><span>Un CNN qui reconnaît un dessin en direct.</span></a></div>
+</div></header>
+
+<section id="parcours"><div class="wrap">
+  <div class="sh"><span class="hand">de la prépa au back-end Java</span><h2>Parcours</h2></div>
+  <ol class="tl"><li style="--c:#c9b6ff"><time>2020 → 2022</time><h3>Classe préparatoire PTSI</h3><div class="org"><u>Lycée Vaucanson</u>, Grenoble</div><p>Physique, technologie et sciences de l&#x27;ingénieur.</p></li><li style="--c:#8de5d6"><time>2023</time><h3>Stage opérationnel</h3><div class="org"><u>KPIMMO</u>, Grenoble</div><p>Maquettes de site web, études de marché et analyse concurrentielle.</p></li><li style="--c:#c8ec6c"><time>2025</time><h3>Stage développement web</h3><div class="org"><u>CICAPE</u>, Tunisie</div><p>Module CRM sous Odoo et intégration d&#x27;API gouvernementales pour automatiser la prospection d&#x27;entreprises.</p></li><li style="--c:#7fd3ff"><time>2022 → 2026</time><h3>Diplôme d&#x27;ingénieur</h3><div class="org"><u>Télécom Saint-Étienne</u>, Saint-Étienne</div><p>Majeure Informatique, mineure Réseau, option Big Data.</p></li><li style="--c:#ff9f6b"><time>2026</time><h3>Stage développement Java</h3><div class="org"><u>Sopra Steria Real Estate Software</u>, Lyon</div><p>API et fonctionnalités back-end Java testées avec Bruno. Traitements batch qui automatisent des flux de données métiers. Maintenance d&#x27;applications Struts, Uniface et Java en équipe Agile.</p></li><li style="--c:#ffd166"><time>2026</time><h3>Ingénieur de développement Java</h3><div class="org"><u>Aubay Solutec</u>, Paris</div><p>Projet Lab&#x27;Innov : API de réservation anti-survente en Java, Spring Boot, PostgreSQL et Angular, testée avec JUnit. État de l&#x27;art sur l&#x27;automatisation de la QA par l&#x27;IA, appliqué à cette API.</p></li></ol>
+  <div class="tools">
+    <div class="tool"><span class="hand">Back-end Java</span><p>Java, Spring Boot, API REST, JUnit, Maven, Struts, Swing</p></div>
+    <div class="tool"><span class="hand">Données</span><p>SQL, PostgreSQL, MySQL, Python (Pandas, NumPy), batch, séries temporelles, PyTorch</p></div>
+    <div class="tool"><span class="hand">Outillage</span><p>Git, Docker, GitLab CI/CD, GitHub Actions, Linux, AWS, Jira, Bruno</p></div>
+    <div class="tool"><span class="hand">Front-end</span><p>Angular et React (bases), TypeScript, Qt</p></div>
+  </div>
+</div></section>
+
+<section id="projets"><div class="wrap">
+  <div class="sh"><span class="hand">cliquez, essayez, zoomez</span><h2>Projets</h2></div>
+  <div id="plist">
+  <article class="proj" id="p-flashsale" data-k="flashsale" data-t="java data" style="--c:#ff9f6b">
+    <header class="ph"><span class="bignum">01</span><div><h2>Flash Sale</h2><span class="hand sub">vendre 500 places, pas une de plus</span></div></header>
+    <div class="pbody">
+      <div class="ptext"><p>Quand des milliers de personnes réservent en même temps, la version naïve <mark>vend des places qui n'existent pas</mark>. J'ai écrit le test qui le prouve, puis comparé cinq corrections avec de vraies mesures de charge.</p><p>Plusieurs instances Spring Boot sans état : PostgreSQL reste la seule source de vérité, Redis répond aux perdants sans toucher la base. File d'attente virtuelle, pré-réservation qui expire, clés d'idempotence.</p><a class="repo" href="https://github.com/Willem949/codeSurvente">Voir le code sur GitHub ↗</a></div>
+      <aside class="hood"><span class="hand">Sous le capot</span><p>Projet personnel. Mesures Gatling en local et en CI, métriques Prometheus et Grafana.</p><div class="chips"><span class="chip">Java 25</span><span class="chip">Spring Boot 4</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">Gatling</span><span class="chip">JUnit 5</span></div></aside>
+    </div>
+    <div class="big" style="--c:#ff9f6b">
+        <div class="bighead"><span class="hand">Lancez 1 000 réservations →</span><div class="pills" id="strats"><button class="pill" data-s="naive" aria-pressed="true">Naïve</button><button class="pill" data-s="atomic" aria-pressed="false">UPDATE atomique</button><button class="pill" data-s="pess" aria-pressed="false">Verrou pessimiste</button><button class="pill" data-s="opt" aria-pressed="false">Verrou optimiste</button><button class="pill" data-s="check" aria-pressed="false">Contrainte CHECK</button></div></div>
+        <div class="sim">
+          <div class="seats-wrap"><div class="seats" id="seats" aria-hidden="true"></div><div class="legend"><span><i class="lg ok"></i>place vendue</span><span><i class="lg bad"></i>vendue en trop</span><span><i class="lg no"></i>refusée</span></div></div>
+          <div class="readout">
+            <div class="ro"><small>Réservations acceptées</small><strong id="r-acc">0</strong></div>
+            <div class="ro"><small>Places en stock</small><strong>500</strong></div>
+            <div class="ro"><small>Vendues en trop</small><strong id="r-over">0</strong></div>
+            <div class="ro"><small>Latence p99 (Gatling, 500 req/s)</small><strong id="r-p99">–</strong></div>
+            <p class="note" id="r-note"></p>
+          </div>
+        </div>
+        <div class="bench" id="bench"></div>
+        <p class="foot">Chiffres du dépôt : test de 1 000 réservations simultanées sur 500 places, puis tir Gatling à 500 req/s (docs/BENCHMARK.md). L'animation illustre les résultats, elle ne les recalcule pas.</p>
+      </div>
+  </article>
+  <article class="proj" id="p-comic" data-k="comic" data-t="java" style="--c:#7fd3ff">
+    <header class="ph"><span class="bignum">01</span><div><h2>Comic World</h2><span class="hand sub">une bibliothèque de comics en Java</span></div></header>
+    <div class="pbody">
+      <div class="ptext"><p>Une application de bureau pour explorer les comics de la base ComicVine et gérer sa collection. Projet à cinq, en couches : interface Swing, services, accès aux données MySQL.</p><p><mark>Ma part : la bibliothèque personnelle</mark> (ajout, suppression, états de lecture), la liste d'achats et les favoris sans doublons, la mise à jour du profil, et les tests JUnit de la base et de l'API.</p><a class="repo" href="https://github.com/Willem949/comic-world">Voir le code sur GitHub ↗</a></div>
+      <aside class="hood"><span class="hand">Sous le capot</span><p>Équipe de 5, Télécom Saint-Étienne. Build Maven en JAR exécutable, GitLab en merge requests.</p><div class="chips"><span class="chip">Java 11</span><span class="chip">Swing</span><span class="chip">MySQL</span><span class="chip">JDBC</span><span class="chip">Maven</span><span class="chip">JUnit</span></div></aside>
+    </div>
+    <div class="big" style="--c:#7fd3ff" data-car>
+        <div class="bighead"><span class="hand">Feuilletez l&#x27;appli →</span><div class="pills"><button class="pill" data-i="0" aria-pressed="true">Accueil</button><button class="pill" data-i="1" aria-pressed="false">Fiche personnage</button></div></div>
+        <div class="stage" style="aspect-ratio:1600/873"><button class="slide on" data-z data-cap="L&#x27;accueil : comics populaires chargés depuis l&#x27;API ComicVine."><img src="img/comicworld-accueil.jpg" alt="L&#x27;accueil : comics populaires chargés depuis l&#x27;API ComicVine." loading="lazy" width="1600" height="873"></button><button class="slide" data-z data-cap="Recherche par personnage et fiche détaillée."><img src="img/comicworld-personnage.jpg" alt="Recherche par personnage et fiche détaillée." loading="lazy" width="1200" height="661"></button></div>
+        <p class="foot cap">L&#x27;accueil : comics populaires chargés depuis l&#x27;API ComicVine.</p>
+      </div>
+  </article>
+  <article class="proj" id="p-ecopulse" data-k="ecopulse" data-t="data java" style="--c:#c8ec6c">
+    <header class="ph"><span class="bignum">01</span><div><h2>EcoPulse</h2><span class="hand sub">à quelle heure courir aujourd&#x27;hui ?</span></div></header>
+    <div class="pbody">
+      <div class="ptext"><p>EcoPulse répond à une question simple : <mark>à quelle heure courir aujourd'hui ?</mark> Il croise heure par heure qualité de l'air, chaleur, humidité, vent, pluie et UV, puis donne une note et le meilleur créneau.</p><p>Des tâches planifiées collectent les données depuis des API publiques (Open-Meteo, WAQI) et les stockent dans PostgreSQL. API Node.js en TypeScript, site Next.js avec carte Leaflet, appli mobile React Native.</p><a class="repo" href="https://github.com/Willem949/ecopulse">Voir le code sur GitHub ↗</a></div>
+      <aside class="hood"><span class="hand">Sous le capot</span><p>Collecte planifiée, moteur de notation, web et mobile.</p><div class="chips"><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">Cron</span><span class="chip">Next.js</span><span class="chip">React Native</span></div></aside>
+    </div>
+    <div class="big" style="--c:#c8ec6c" data-car>
+        <div class="bighead"><span class="hand">Parcourez l&#x27;appli →</span><div class="pills"><button class="pill" data-i="0" aria-pressed="true">Aujourd&#x27;hui</button><button class="pill" data-i="1" aria-pressed="false">Carte</button></div></div>
+        <div class="stage" style="aspect-ratio:1440/880"><button class="slide on" data-z data-cap="L&#x27;écran principal : le meilleur créneau du jour et sa note."><img src="img/ecopulse-accueil.jpg" alt="L&#x27;écran principal : le meilleur créneau du jour et sa note." loading="lazy" width="1440" height="880"></button><button class="slide" data-z data-cap="Carte des stations de mesure et des espaces verts autour de Paris."><img src="img/ecopulse-carte.jpg" alt="Carte des stations de mesure et des espaces verts autour de Paris." loading="lazy" width="1200" height="725"></button></div>
+        <p class="foot cap">L&#x27;écran principal : le meilleur créneau du jour et sa note.</p>
+      </div>
+  </article>
+  <article class="proj" id="p-monitoring" data-k="monitoring" data-t="data java" style="--c:#8de5d6">
+    <header class="ph"><span class="bignum">01</span><div><h2>Monitoring de serveurs</h2><span class="hand sub">surveiller des serveurs en direct</span></div></header>
+    <div class="pbody">
+      <div class="ptext"><p>Un agent Python expose les métriques de chaque serveur (CPU par cœur, RAM, disque) sur une API REST, et <mark>un tableau de bord les trace en temps réel</mark>.</p><p>Chaque commit passe par un pipeline GitLab CI : lint, analyse statique et tests, puis une image Docker est publiée dans le registre à chaque merge request.</p><a class="repo" href="https://github.com/Willem949/server-monitoring">Voir le code sur GitHub ↗</a></div>
+      <aside class="hood"><span class="hand">Sous le capot</span><p>Équipe de 4, Télécom Saint-Étienne.</p><div class="chips"><span class="chip">Python</span><span class="chip">Dash</span><span class="chip">Plotly</span><span class="chip">GitLab CI</span><span class="chip">Docker</span><span class="chip">Linux</span></div></aside>
+    </div>
+    <div class="big" style="--c:#8de5d6" data-car>
+        <div class="bighead"><span class="hand">Le tableau de bord en marche →</span></div>
+        <div class="stage" style="aspect-ratio:1440/875"><button class="slide on" data-z data-cap="Relevé en direct sur une machine locale."><img src="img/monitoring.jpg" alt="Relevé en direct sur une machine locale." loading="lazy" width="1440" height="875"></button></div>
+        <p class="foot cap">Relevé en direct sur une machine locale.</p>
+      </div>
+  </article>
+  <article class="proj" id="p-footdb" data-k="footdb" data-t="data" style="--c:#c9b6ff">
+    <header class="ph"><span class="bignum">01</span><div><h2>FootDB</h2><span class="hand sub">une base de données écrite de zéro</span></div></header>
+    <div class="pbody">
+      <div class="ptext"><p>FootDB stocke les statistiques d'un match en direct : vitesses, distances, possession, score. <mark>Le moteur de stockage est écrit de zéro en Go</mark> et exposé par une API REST.</p><p>Requêtes de type SQL avec fenêtres de temps et agrégats (AVG, MIN, MAX, SUM, COUNT), horodatages compressés en delta-of-delta (méthode Gorilla), persistance sur disque avec BoltDB, accès concurrents et tests unitaires.</p><a class="repo" href="https://github.com/Willem949/footdb">Voir le code sur GitHub ↗</a></div>
+      <aside class="hood"><span class="hand">Sous le capot</span><p>Projet de cours, Télécom Saint-Étienne.</p><div class="chips"><span class="chip">Go</span><span class="chip">Séries temporelles</span><span class="chip">Compression Gorilla</span><span class="chip">BoltDB</span><span class="chip">API REST</span><span class="chip">Docker</span></div></aside>
+    </div>
+    <div class="big" style="--c:#c9b6ff" data-car>
+        <div class="bighead"><span class="hand">Le tableau de bord →</span></div>
+        <div class="stage" style="aspect-ratio:1440/1000"><button class="slide on" data-z data-cap="Chargé ici avec 14 séries d&#x27;un match simulé."><img src="img/footdb.jpg" alt="Chargé ici avec 14 séries d&#x27;un match simulé." loading="lazy" width="1440" height="1000"></button></div>
+        <p class="foot cap">Chargé ici avec 14 séries d&#x27;un match simulé.</p>
+      </div>
+  </article>
+  <article class="proj" id="p-pictionary" data-k="pictionary" data-t="data" style="--c:#ffd166">
+    <header class="ph"><span class="bignum">01</span><div><h2>Pictionary ML</h2><span class="hand sub">dessinez, le modèle devine</span></div></header>
+    <div class="pbody">
+      <div class="ptext"><p>Vous dessinez, <mark>le modèle devine pendant que vous dessinez</mark>. Un réseau de neurones convolutif entraîné avec PyTorch reconnaît 30 catégories de dessins, avec environ 97 % de précision en validation.</p><p>Une API FastAPI renvoie le top 5 à chaque trait ; comptes, parties et classements sont stockés dans PostgreSQL. Tout démarre avec docker-compose.</p><a class="repo" href="https://github.com/Willem949/pictionary-ml">Voir le code sur GitHub ↗</a></div>
+      <aside class="hood"><span class="hand">Sous le capot</span><p>Projet d&#x27;équipe, Télécom Saint-Étienne.</p><div class="chips"><span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">React</span><span class="chip">Docker</span></div></aside>
+    </div>
+    <div class="big" style="--c:#ffd166" data-car>
+        <div class="bighead"><span class="hand">Regardez une partie →</span><div class="pills"><button class="pill" data-i="0" aria-pressed="true">Une partie</button><button class="pill" data-i="1" aria-pressed="false">L&#x27;entraînement</button></div></div>
+        <div class="stage" style="aspect-ratio:1180/810"><button class="slide on" data-z data-cap="Une vraie partie : le modèle reconnaît « clock » en 5,3 secondes."><img src="img/pictionary-partie.jpg" alt="Une vraie partie : le modèle reconnaît « clock » en 5,3 secondes." loading="lazy" width="1180" height="810"></button><button class="slide" data-z data-cap="Précision et perte, entraînement et validation, sur 40 époques."><img src="img/pictionary-entrainement.jpg" alt="Précision et perte, entraînement et validation, sur 40 époques." loading="lazy" width="1200" height="400"></button></div>
+        <p class="foot cap">Une vraie partie : le modèle reconnaît « clock » en 5,3 secondes.</p>
+      </div>
+  </article></div>
+  <p class="also">Aussi : <a href="https://github.com/Willem949/hand-slice-3d">un jeu 3D en C++</a> piloté à la main devant la webcam (Qt, OpenCV, OpenGL, architecture MVC).</p>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap"><div class="box">
+  <span class="hand">poste ou projet</span><h2>Me contacter</h2>
+  <p class="lead" style="margin-top:18px">Je cherche un poste de <b>data engineer</b> ou de <b>développeur Java back-end</b>. Écrivez-moi, je réponds vite.</p>
+  <div class="links">
+    <a class="btn" href="mailto:willemkraiem@gmail.com">✉ willemkraiem@gmail.com</a>
+    <button class="btn" id="cp"><span>copier l'adresse</span></button>
+    <a class="btn" href="https://www.linkedin.com/in/willem-kraiem">LinkedIn ↗</a>
+    <a class="btn" href="https://github.com/Willem949">GitHub ↗</a>
+  </div>
+  <p class="langs">Français (natif) · anglais professionnel · arabe (lecture et écriture). En dehors du code : football, tennis, basket, natation, et jeux de société (Cyclades, 7 Wonders, Codenames).</p>
+</div></div></section>
+<footer><div class="wrap">Willem Kraiem · 2026</div></footer>
+
+<dialog id="zoom"><button class="x" id="zx" aria-label="Fermer">×</button><img id="zi" alt=""><p id="zc"></p></dialog>
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P={"java": {"role": "développeur Java back-end", "order": ["flashsale", "comic", "ecopulse", "monitoring", "footdb", "pictionary"], "focus": "Deux expériences récentes en back-end Java (Aubay, Sopra Steria) et un projet perso sur la concurrence en Spring Boot : API REST, tests, verrous PostgreSQL, Redis, mesures de charge."}, "data": {"role": "data engineer", "order": ["pictionary", "footdb", "ecopulse", "flashsale", "monitoring", "comic"], "focus": "Collecte planifiée de données ouvertes, base de séries temporelles écrite de zéro, modèle PyTorch servi par une API, traitements batch de flux métiers chez Sopra Steria."}};
+const cards=$('cards'),plist=$('plist');
+let cur=null;
+const pad=n=>String(n).padStart(2,'0');
+function flip(container,apply){
+ const items=[...container.children],before=new Map(items.map(el=>[el,el.getBoundingClientRect()]));
+ apply();
+ if(reduce||cur===null)return;
+ items.forEach(el=>{const a=before.get(el),b=el.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;if(Math.abs(dx)+Math.abs(dy)>1)el.animate([{translate:`${dx}px ${dy}px`},{translate:'0 0'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'})});
+}
+function setProfile(k,push){
+ if(!P[k])k='java';const p=P[k];
+ $('w-java').setAttribute('aria-pressed',k==='java');$('w-data').setAttribute('aria-pressed',k==='data');
+ $('focus').textContent=p.focus;
+ flip(cards,()=>p.order.forEach(id=>cards.appendChild(cards.querySelector(`[data-k="${id}"]`))));
+ p.order.forEach(id=>plist.appendChild(plist.querySelector(`[data-k="${id}"]`)));
+ p.order.forEach((id,i)=>{cards.querySelector(`[data-k="${id}"] .num`).textContent=pad(i+1);plist.querySelector(`[data-k="${id}"] .bignum`).textContent=pad(i+1)});
+ [...cards.children].forEach(c=>c.classList.toggle('dim',!plist.querySelector(`[data-k="${c.dataset.k}"]`).dataset.t.split(' ').includes(k)));
+ cur=k;
+ if(push&&history.replaceState)history.replaceState(null,'','#'+k);
+}
+$('w-java').onclick=()=>setProfile('java',true);
+$('w-data').onclick=()=>setProfile('data',true);
+const h0=location.hash.slice(1);setProfile(P[h0]?h0:'java',false);
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(P[k])setProfile(k,false)});
+cards.addEventListener('click',e=>{const a=e.target.closest('.card');if(!a)return;const t=$(a.getAttribute('href').slice(1));setTimeout(()=>{t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')},reduce?0:500)});
+
+/* screenshot tabs */
+document.querySelectorAll('[data-car]').forEach(c=>{
+ const slides=[...c.querySelectorAll('.slide')],tabs=[...c.querySelectorAll('.pill')],cap=c.querySelector('.cap');
+ tabs.forEach((t,i)=>t.onclick=()=>{slides.forEach((s,j)=>s.classList.toggle('on',j===i));tabs.forEach((x,j)=>x.setAttribute('aria-pressed',j===i));cap.textContent=slides[i].dataset.cap});
+});
+
+/* Flash Sale simulator: numbers from the repo README */
+const S={
+ naive:{n:'Naïve (lire, vérifier, écrire)',acc:1000,p99:144,note:"Toutes les transactions lisent le même stock et s'écrasent : 1 000 réservations acceptées pour 500 places. Sous Gatling, la survente va de 280 à 8 528 places."},
+ atomic:{n:'UPDATE atomique conditionnel',acc:500,p99:6,note:"Une seule requête « … WHERE available_seats > 0 ». Une fois tout vendu, elle ne prend aucun verrou : la stratégie la plus rapide."},
+ pess:{n:'Verrou pessimiste (FOR UPDATE)',acc:500,p99:30,note:"La lecture verrouille la ligne et les autres attendent leur tour, même quand c'est déjà complet."},
+ opt:{n:'Verrou optimiste (@Version)',acc:500,p99:422,note:"L'écriture échoue si la version a changé, et on réessaie : correct, mais avec une longue traîne de conflits."},
+ check:{n:'Contrainte CHECK',acc:500,p99:525,note:"Postgres refuse le stock négatif. Un filet de sécurité plutôt qu'une stratégie : chaque refus coûte une exception et un rollback."}
+};
+const seats=$('seats');
+if(seats){
+ const N=1000;seats.innerHTML=Array.from({length:N},(_,i)=>`<i class="${i<500?'stock':''}"></i>`).join('');
+ const cells=[...seats.children];
+ const order=[...Array(N).keys()];
+ const bench=$('bench');const mx=525;
+ bench.innerHTML=Object.entries(S).map(([k,s])=>k==='naive'?`<div class="brow bad" data-s="${k}"><span>${s.n}</span><div class="t"><i style="width:0" data-w="0"></i></div><b>survente</b></div>`:`<div class="brow${k==='atomic'?' best':''}" data-s="${k}"><span>${s.n}</span><div class="t"><i data-w="${Math.max(1.5,s.p99/mx*100).toFixed(1)}"></i></div><b>${s.p99} ms</b></div>`).join('');
+ let timer=null;
+ const count=(el,to)=>{if(reduce){el.textContent=to.toLocaleString('fr-FR');return}const t0=performance.now(),from=0;const step=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(from+(to-from)*k).toLocaleString('fr-FR');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+ function run(k){
+  const s=S[k];clearInterval(timer);
+  document.querySelectorAll('#strats .pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));
+  bench.querySelectorAll('.brow').forEach(r=>r.classList.toggle('sel',r.dataset.s===k));
+  cells.forEach((c,i)=>c.className=i<500?'stock':'');
+  $('r-note').textContent=s.note;$('r-p99').textContent=s.p99+' ms';
+  const over=Math.max(0,s.acc-500);
+  $('r-over').classList.toggle('bad',over>0);
+  count($('r-acc'),s.acc);count($('r-over'),over);
+  const paint=i=>{const c=cells[i];c.className=i<500?'ok':(over>0?'bad':'no')};
+  if(reduce){for(let i=0;i<N;i++)paint(i);return}
+  let i=0;timer=setInterval(()=>{for(let j=0;j<40&&i<N;j++,i++)paint(i);if(i>=N)clearInterval(timer)},16);
+ }
+ document.querySelectorAll('#strats .pill').forEach(b=>b.onclick=()=>run(b.dataset.s));
+ bench.addEventListener('click',e=>{const r=e.target.closest('.brow');if(r)run(r.dataset.s)});
+ const showBars=()=>bench.querySelectorAll('.t i').forEach((b,n)=>setTimeout(()=>b.style.width=b.dataset.w+'%',reduce?0:n*120));
+ if('IntersectionObserver' in window){const sio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){run('naive');showBars();sio.disconnect()}},{threshold:.3});sio.observe(seats)}else{run('naive');showBars()}
+}
+
+/* reveal + scrollspy + progress */
+if('IntersectionObserver' in window){
+ if(!reduce){
+  const els=[...document.querySelectorAll('.proj,.tl li,.tool,.sh,.big')].filter(el=>el.getBoundingClientRect().top>innerHeight);
+  els.forEach(el=>el.classList.add('rv'));
+  const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+  els.forEach(el=>rio.observe(el));
+ }
+ const links=[...document.querySelectorAll('nav a.l')];
+ const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('cur',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+ ['parcours','projets','contact'].forEach(id=>spy.observe($(id)));
+}
+const prog=$('prog');const onScroll=()=>{const m=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${m>0?scrollY/m:0})`};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* zoom */
+const dlg=$('zoom');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const im=b.querySelector('img');$('zi').src=im.src;$('zi').alt=im.alt;$('zc').textContent=b.dataset.cap||im.alt;if(dlg.showModal)dlg.showModal()});
+$('zx').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText('willemkraiem@gmail.com');$('cp').querySelector('span').textContent='adresse copiée !'}catch(e){$('cp').querySelector('span').textContent='willemkraiem@gmail.com'}};
+}
+</script>
+</body>
+</html>
